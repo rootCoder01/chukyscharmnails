@@ -490,6 +490,20 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
   .mani-nav svg{width:18px;height:18px}
 }
 
+/* ─── CÓDIGO SIN COBRO (Paso 4) ─────────────────────────────── */
+.waiver-box{border:2px dashed var(--accent);border-radius:14px;padding:14px 16px;margin-bottom:18px;background:rgba(200,17,26,.04)}
+.waiver-row{display:flex;gap:8px}
+.waiver-row .field-input{flex:1;text-transform:uppercase;letter-spacing:2px;font-weight:800}
+.waiver-btn{-webkit-appearance:none;appearance:none;flex:0 0 auto;background:var(--accent);color:var(--gold);border:2px solid var(--accent-dark);border-radius:12px;padding:0 18px;font-family:'Fredoka One',cursive;font-size:14px;cursor:pointer;min-height:44px}
+.waiver-btn:hover{background:var(--accent-dark)}
+.waiver-btn:disabled{opacity:.6;cursor:wait}
+.waiver-hint{font-size:11px;color:var(--muted);font-weight:600;margin-top:6px}
+.waiver-ok{display:none;align-items:center;justify-content:space-between;gap:10px;background:#eafaf1;border:1.5px solid var(--success);border-radius:12px;padding:10px 12px;color:#1e7a45;font-weight:800;font-size:13px}
+.waiver-ok.show{display:flex}
+.waiver-ok button{background:none;border:none;color:var(--accent);font-weight:800;text-decoration:underline;cursor:pointer;font-family:inherit;font-size:12px;flex:0 0 auto}
+.pay-amount .old{font-size:22px;color:#b9a77a;text-decoration:line-through;text-shadow:none;margin-right:8px}
+.booking-loading{text-align:center;font-family:'Fredoka One',cursive;color:var(--accent-dark);padding:30px 0}
+
 /* Offset para que el header fijo no tape el destino del scroll automático */
 #stepBar,#agenda{scroll-margin-top:64px}
 </style>
@@ -575,7 +589,7 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
       </div>
     </div>
     <h2 class="lp-agenda-title reveal-up reveal-delay-1">¿Lista para<br>lucir increíble?</h2>
-    <p class="lp-agenda-sub reveal-up reveal-delay-2">Reserva en minutos · Anticipo $100 MXN confirma tu lugar</p>
+    <p class="lp-agenda-sub reveal-up reveal-delay-2">Reserva en minutos · Anticipo <span class="js-deposit">$100 MXN</span> confirma tu lugar</p>
     <a class="lp-cta-btn reveal-up reveal-delay-3" href="#agenda">Agendar Mi Cita</a>
   </div>
 </section>
@@ -609,7 +623,7 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
     <button class="lp-arrow lp-arrow-left lp-arrow-light" onclick="scrollPolicies(-1)" aria-label="Política anterior">&#8249;</button>
     <div class="pc-track" id="polTrack">
       <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Cancelaciones</p><p class="pc-para">Cancela o reprograma hasta 24 horas antes sin penalización. Con menos de 24 hrs el anticipo no es reembolsable — ese tiempo estaba reservado solo para ti.</p></div></div>
-      <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Anticipos</p><p class="pc-para">El anticipo de $100 MXN confirma tu cita. Sin él el espacio sigue disponible para otras clientas. Se descuenta del total el día del servicio.</p></div></div>
+      <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Anticipos</p><p class="pc-para">El anticipo de <span class="js-deposit">$100 MXN</span> confirma tu cita. Sin él el espacio sigue disponible para otras clientas. Se descuenta del total el día del servicio.</p></div></div>
       <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Puntualidad</p><p class="pc-para">Tolerancia máxima de 15 minutos. Pasado ese tiempo la cita puede cancelarse sin reembolso. Si llegas tarde el diseño podría simplificarse para no afectar la siguiente cita.</p></div></div>
     </div>
     <button class="lp-arrow lp-arrow-right lp-arrow-light" onclick="scrollPolicies(1)" aria-label="Política siguiente">&#8250;</button>
@@ -771,12 +785,7 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
           <label class="field-label">Tipo de Servicio *</label>
           <select class="field-input" id="fServicio">
             <option value="">— Selecciona un servicio —</option>
-            <option value="gel_permanente">Gel (Semi) Permanente — Diseño/color sobre uña natural</option>
-            <option value="rubber_balance">Rubber Balance — Base protectora con acabado de gel</option>
-            <option value="extension_acrilica">Extensión Acrílica — Alargamiento de uña natural</option>
-            <option value="gel_extension">Gel + Extensión — Combo gel sobre extensión acrílica</option>
-            <option value="retiro">Retiro — Eliminación de cualquier material aplicado</option>
-            <option value="retiro_mas_nuevo">Retiro + Servicio Nuevo — Retiro e inmediata aplicación</option>
+            <!-- Los servicios se cargan de studio-data.js / servidor (Ajustes de la app) -->
             <option value="otro">Otro — Descríbelo en las notas</option>
           </select>
           <p class="field-error" id="errServicio">Selecciona un tipo de servicio</p>
@@ -815,9 +824,21 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
     <div class="payment-card">
       <div class="pay-amount-box">
         <p class="pay-label">Anticipo Requerido</p>
-        <p class="pay-amount">$100 <span style="font-size:20px">MXN</span></p>
+        <p class="pay-amount" id="payAmount">$100 <span style="font-size:20px">MXN</span></p>
         <p class="pay-desc">Se descuenta del total el día de tu cita</p>
       </div>
+      <!-- Código sin cobro: lo genera Pamela desde la app (reagendar / cortesía / baja de artista) -->
+      <div class="waiver-box" id="waiverBox">
+        <label class="field-label" for="fWaiver">¿Tienes un código sin cobro?</label>
+        <div class="waiver-row" id="waiverInputRow">
+          <input class="field-input" type="text" id="fWaiver" placeholder="CHK-XXXX" maxlength="9" autocomplete="off" autocapitalize="characters" spellcheck="false" onkeydown="if(event.key==='Enter'){event.preventDefault();applyWaiver();}"/>
+          <button class="waiver-btn" type="button" id="waiverBtn" onclick="applyWaiver()">Aplicar</button>
+        </div>
+        <p class="field-error" id="errWaiver"></p>
+        <p class="waiver-hint" id="waiverHint">Si el estudio te envió un código por WhatsApp o correo, escríbelo aquí y no pagas el anticipo.</p>
+        <div class="waiver-ok" id="waiverOk"><span id="waiverOkText"></span><button type="button" onclick="removeWaiver()">Quitar</button></div>
+      </div>
+      <div id="cardFields">
       <div class="card-form-grid">
         <div class="card-full">
           <label class="field-label">Número de Tarjeta *</label>
@@ -846,11 +867,12 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
         <span class="badge">🔒 SSL Seguro</span><span class="badge">Visa</span>
         <span class="badge">Mastercard</span><span class="badge">OXXO Pay</span>
       </div>
+      </div>
     </div>
     <div class="global-err" id="payGlobalErr"></div>
     <button class="cta-btn secondary" onclick="goStep(3)">← Volver</button>
     <button class="cta-btn" id="payBtn" onclick="processPayment()">Pagar anticipo $100 MXN</button>
-    <p style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px;font-weight:600">Tu cita se confirma únicamente con pago exitoso</p>
+    <p id="payFootnote" style="font-size:11px;color:var(--muted);text-align:center;margin-top:8px;font-weight:600">Tu cita se confirma únicamente con pago exitoso</p>
   </div>
 
   <!-- ─── PASO 5: ÉXITO ─── -->
@@ -903,7 +925,7 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
     </div>
     <div>
       <p class="footer-col-title">Horarios</p>
-      <p style="font-size:13px;color:var(--gold);opacity:.85;line-height:2">Lunes – Sábado<br>10:00 AM – 8:00 PM<br><span style="font-size:11px;opacity:.7">Domingos cerrado</span></p>
+      <p id="footerHours" style="font-size:13px;color:var(--gold);opacity:.85;line-height:2">Lunes – Sábado<br>10:00 AM – 8:00 PM<br><span style="font-size:11px;opacity:.7">Domingos cerrado</span></p>
     </div>
   </div>
   <div class="footer-bottom">
@@ -922,21 +944,17 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
   </div>
 </footer>
 
+<!-- Datos del estudio (bloques, servicios, anticipo, artistas). Ver comentarios dentro del archivo. -->
+<script src="studio-data.js"></script>
 <script>
 // ═══════════════ CONSTANTES ═══════════════
 const MONTHS=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
 const DNAMES=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
-const SLOTS=[{label:'10:00 AM – 1:00 PM',key:'m'},{label:'1:00 PM – 3:00 PM',key:'a'},{label:'5:00 PM – 8:00 PM',key:'n'}];
+// Se llenan al cargar los datos del estudio (studio-data.js o servidor). Ver initStudio().
+let SETTINGS=null;      // { workDays, blocks, services, depositAmount }
+let SLOTS=[];           // [{ key: blockId, label, start, end }]
 
-const SERVICIOS_LABELS={
-  gel_permanente:'💅 Gel (Semi) Permanente',
-  rubber_balance:'🛡️ Rubber Balance',
-  extension_acrilica:'✨ Extensión Acrílica',
-  gel_extension:'🌟 Gel + Extensión',
-  retiro:'🧹 Retiro',
-  retiro_mas_nuevo:'♻️ Retiro + Servicio Nuevo',
-  otro:'📝 Otro'
-};
+let SERVICIOS_LABELS={otro:'Otro'};
 
 // ═══════════════ ESTRUCTURA ESCALABLE DE MANICURISTAS ═══════════════
 /**
@@ -944,10 +962,7 @@ const SERVICIOS_LABELS={
  * busySlots: agenda independiente por artista { 'YYYY-M-D': ['m','a','n'] }
  * Ampliar con: vacations[], diasNoLaborables[] en futuras versiones.
  */
-const MANICURISTS=[
-  {id:1,name:'Pamela León',  image:'Pamela_Leon.jpeg', specialties:['Gel Semi-Permanente','Nail Art','Diseño 3D'], busySlots:{}},
-  {id:2,name:'Fátima García',image:'Fatima_Garcia.png', specialties:['Acrílico','Rubber Balance','French'],        busySlots:{}}
-];
+let MANICURISTS=[];   // [{ id, name, image, specialties, busySlots:{ 'YYYY-M-D':[blockId] } }]
 
 // ═══════════════ ESTADO GLOBAL ═══════════════
 const today=new Date();today.setHours(0,0,0,0);
@@ -957,29 +972,122 @@ let selDate=null,selSlot=null,selMani=null;
 let uploadedFiles=[],replaceIdx=-1;
 let booking={},paymentDone=false;
 
-/** Genera ocupación aleatoria por manicurista al inicializar */
-(function mkBusy(){
-  MANICURISTS.forEach(mani=>{
-    const d=new Date(today);
-    for(let i=0;i<12;i++){
-      d.setDate(d.getDate()+Math.floor(Math.random()*5)+1);
-      const k=key(d);
-      if(!mani.busySlots[k])mani.busySlots[k]=[];
-      const s=SLOTS[Math.floor(Math.random()*SLOTS.length)].key;
-      if(!mani.busySlots[k].includes(s))mani.busySlots[k].push(s);
+// ═══════════════ CAPA DE DATOS (StudioAPI) ═══════════════
+/**
+ * StudioAPI — Única puerta de entrada a los datos del estudio.
+ * ─ MODO DEMO  (CCS_CONFIG.apiUrl vacío): usa CCS_DEMO_DATA de studio-data.js.
+ *   Las reservas y códigos usados se recuerdan en este navegador (localStorage).
+ * ─ MODO NUBE  (CCS_CONFIG.apiUrl con URL): llama al servidor; el servidor valida
+ *   los códigos, guarda la cita y avisa a la artista en la app del personal.
+ * El resto de la página no sabe de dónde vienen los datos.
+ */
+const StudioAPI=(()=>{
+  const cfg=window.CCS_CONFIG||{};
+  const base=String(cfg.apiUrl||'').replace(/\/+$/,'');
+  const demo=!base;
+  const D=window.CCS_DEMO_DATA||null;
+  const LS_BOOKINGS='ccs_demo_bookings',LS_USED='ccs_demo_used_waivers';
+
+  const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'[]');}catch(e){return [];}};
+  const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+  const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
+
+  async function http(path,opts={}){
+    const res=await fetch(base+path,{...opts,headers:{'Content-Type':'application/json',...(opts.headers||{})}});
+    if(!res.ok)throw new Error('HTTP_'+res.status);
+    return res.json();
+  }
+  function demoBusy(artistId){
+    const blocks=sortedBlocks(D.settings.blocks);
+    const t=new Date();t.setHours(0,0,0,0);
+    const seeded=(D.demoBusy||[]).filter(b=>b.artistId===artistId).map(b=>{
+      const day=new Date(t);day.setDate(day.getDate()+b.dayOffset);
+      while(!D.settings.workDays.includes(day.getDay()))day.setDate(day.getDate()+1); // igual que la app
+      const blk=blocks[b.block];
+      return blk?{date:isoDate(day),blockId:blk.id}:null;
+    }).filter(Boolean);
+    const booked=lsGet(LS_BOOKINGS).filter(b=>b.artistId===artistId).map(b=>({date:b.date,blockId:b.blockId}));
+    return seeded.concat(booked);
+  }
+  function demoValidate(code,email,phone){
+    const w=(D.demoWaivers||[]).find(x=>x.code===code);
+    if(!w)return{valid:false,reason:'not_found'};
+    if(lsGet(LS_USED).includes(code))return{valid:false,reason:'used'};
+    const sameEmail=w.email&&email&&w.email.trim().toLowerCase()===String(email).trim().toLowerCase();
+    const samePhone=w.phone&&phone&&digits(w.phone)===digits(phone);
+    if(!sameEmail&&!samePhone)return{valid:false,reason:'other_client'};
+    return{valid:true,clientName:w.clientName};
+  }
+
+  return{
+    isDemo:demo,
+    /** Ajustes + artistas activas */
+    async getStudio(){
+      if(!demo)return http('/public/studio');
+      if(!D)throw new Error('NO_DATA');
+      return{settings:D.settings,artists:D.artists};
+    },
+    /** Bloques ocupados de una artista entre dos fechas → [{date:'YYYY-MM-DD',blockId}] */
+    async getBusy(artistId,from,to){
+      if(!demo){const r=await http(`/public/availability?artistId=${encodeURIComponent(artistId)}&from=${isoDate(from)}&to=${isoDate(to)}`);return r.busy||[];}
+      return demoBusy(artistId);
+    },
+    /** Valida un código sin cobro para esta clienta (sin gastarlo) */
+    async validateWaiver(code,email,phone){
+      if(!demo)return http('/public/payment-waivers/validate',{method:'POST',body:JSON.stringify({code,email,phone})});
+      return demoValidate(code,email,phone);
+    },
+    /** Crea la cita. Si trae waiverCode, el código se gasta en este momento (un solo uso). */
+    async createBooking(payload){
+      if(!demo)return http('/public/bookings',{method:'POST',body:JSON.stringify(payload)});
+      if(payload.waiverCode){
+        const v=demoValidate(payload.waiverCode,payload.client.email,payload.client.phone);
+        if(!v.valid)throw new Error('WAIVER_'+v.reason);
+        lsSet(LS_USED,lsGet(LS_USED).concat(payload.waiverCode));
+      }
+      const all=lsGet(LS_BOOKINGS);
+      if(all.some(b=>b.artistId===payload.artistId&&b.date===payload.date&&b.blockId===payload.blockId))throw new Error('SLOT_TAKEN');
+      lsSet(LS_BOOKINGS,all.concat({artistId:payload.artistId,date:payload.date,blockId:payload.blockId}));
+      return{folio:'CCS-'+Math.random().toString(36).substr(2,6).toUpperCase()};
     }
-    // Demo: algunos días con agenda llena, para que cada artista tenga su propio calendario
-    for(let i=0;i<3;i++){
-      const f=new Date(today);f.setDate(f.getDate()+2+Math.floor(Math.random()*20));
-      mani.busySlots[key(f)]=SLOTS.map(x=>x.key);
-    }
-  });
+  };
 })();
+
+// ═══════════════ AYUDANTES DE FORMATO ═══════════════
+function isoDate(d){return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
+function toMin(hhmm){const[h,m]=hhmm.split(':').map(Number);return h*60+m;}
+function sortedBlocks(blocks){return[...blocks].sort((a,b)=>toMin(a.start)-toMin(b.start));}
+/** '17:00' → '5:00 PM' */
+function fmt12(hhmm){const[h,m]=hhmm.split(':').map(Number);const ap=h<12?'AM':'PM';const h12=h%12===0?12:h%12;return`${h12}:${String(m).padStart(2,'0')} ${ap}`;}
+function fmtMoney(n){return'$'+Number(n||0).toLocaleString('es-MX');}
+function depositText(){return fmtMoney(SETTINGS?SETTINGS.depositAmount:0)+' MXN';}
+
+/** Llena los busySlots de una artista para todo el rango que muestra el calendario */
+async function loadArtistAvailability(mani){
+  const busy=await StudioAPI.getBusy(mani.id,today,maxDate);
+  mani.busySlots={};
+  busy.forEach(b=>{
+    const[y,m,d]=b.date.split('-').map(Number);
+    const k=`${y}-${m-1}-${d}`;
+    (mani.busySlots[k]=mani.busySlots[k]||[]).push(b.blockId);
+  });
+  mani.availabilityLoaded=true;
+}
+
+/** Bloques ocupados de ese día, incluidos los que ya pasaron si es hoy */
+function busyKeysFor(dt,mani){
+  const busy=mani?[...(mani.busySlots[key(dt)]||[])]:[];
+  if(dt.getTime()===today.getTime()){
+    const now=new Date(),nowMin=now.getHours()*60+now.getMinutes();
+    SLOTS.forEach(s=>{if(toMin(s.start)<=nowMin&&!busy.includes(s.key))busy.push(s.key);});
+  }
+  return busy;
+}
 
 /** hasFreeSlot — ¿La manicurista tiene al menos un bloque libre ese día? */
 function hasFreeSlot(dt,mani){
   if(!mani)return true;
-  const busy=mani.busySlots[key(dt)]||[];
+  const busy=busyKeysFor(dt,mani);
   return SLOTS.some(s=>!busy.includes(s.key));
 }
 
@@ -990,6 +1098,8 @@ function renderCal(){
   document.getElementById('calMonthLabel').textContent=MONTHS[viewMonth];
   document.getElementById('calYearLabel').textContent=viewYear;
   const grid=document.getElementById('daysGrid');grid.innerHTML='';
+  // Encabezados L…D: los días cerrados se ven en gris
+  document.querySelectorAll('.day-names .day-name').forEach((el,i)=>el.classList.toggle('is-sun',!SETTINGS.workDays.includes((i+1)%7)));
   let dow=new Date(viewYear,viewMonth,1).getDay();dow=dow===0?6:dow-1;
   const dim=new Date(viewYear,viewMonth+1,0).getDate();
   for(let i=0;i<dow;i++){const e=document.createElement('div');e.className='day-cell empty';grid.appendChild(e);}
@@ -997,7 +1107,7 @@ function renderCal(){
     const dt=new Date(viewYear,viewMonth,d);const dow2=dt.getDay();
     const e=document.createElement('div');
     e.innerHTML=`<span class="day-num">${d}</span>`;
-    const isPast=dt<today,isFut=dt>maxDate,isSun=dow2===0;
+    const isPast=dt<today,isFut=dt>maxDate,isSun=!SETTINGS.workDays.includes(dow2); // día cerrado según Ajustes
     if(isPast||isFut||isSun){e.className='day-cell '+(isSun?'sunday':'past');}
     else if(!hasFreeSlot(dt,selMani)){
       // Agenda llena de la manicurista elegida: no se puede elegir ese día
@@ -1044,7 +1154,7 @@ function selectDate(dt){
  */
 function renderSlots(dt,mani){
   const grid=document.getElementById('slotsGrid');grid.innerHTML='';
-  const busy=mani?(mani.busySlots[key(dt)]||[]):[];
+  const busy=busyKeysFor(dt,mani);
   SLOTS.forEach(s=>{
     const isBusy=busy.includes(s.key);const isSel=selSlot&&selSlot.key===s.key;
     const c=document.createElement('div');
@@ -1098,10 +1208,13 @@ function goStepSafe(n){
 }
 
 /** Paso 1 → 2: valida manicurista y muestra SU calendario de disponibilidad */
-function toStepDate(){
+async function toStepDate(){
   const gErr=document.getElementById('maniGlobalErr');
-  if(!selMani){gErr.classList.add('show');return;}
+  if(!selMani){gErr.textContent='Por favor selecciona una manicurista para continuar.';gErr.classList.add('show');return;}
   gErr.classList.remove('show');
+  // Disponibilidad real de ESA artista (se pide cada vez, por si alguien acaba de reservar)
+  try{await loadArtistAvailability(selMani);}
+  catch(e){gErr.textContent='No pudimos cargar la agenda de '+selMani.name+'. Revisa tu conexión e intenta de nuevo.';gErr.classList.add('show');return;}
   booking.manicurista=selMani;
   // Si el día elegido antes ya no tiene lugar con esta artista, se limpia
   if(selDate&&!hasFreeSlot(selDate,selMani))selDate=null;
@@ -1155,6 +1268,7 @@ function toStep4(){
   booking.slot=selSlot;
   booking.servicio=servicio;
   booking.servicioLabel=SERVICIOS_LABELS[servicio]||servicio;
+  refreshPaymentUI();
   document.getElementById('citaSummary4P').innerHTML=buildSummaryHTML()+
     `<div class="cita-row"><span class="cita-key">Servicio</span><span class="cita-val">${booking.servicioLabel}</span></div>
      <div class="cita-row"><span class="cita-key">Clienta</span><span class="cita-val">${nombre} ${apellido}</span></div>
@@ -1339,7 +1453,7 @@ function selectMani(maniId){
 /** highlightManiCards — Marca visualmente todas las instancias (clones) de la card seleccionada */
 function highlightManiCards(maniId){
   document.querySelectorAll('.mani-item').forEach(item=>{
-    const isSel=parseInt(item.dataset.maniId)===maniId;
+    const isSel=item.dataset.maniId===String(maniId);
     item.classList.toggle('selected',isSel);
     const card=item.querySelector('.mani-flip-card');
     if(card)card.classList.toggle('selected',isSel);
@@ -1536,25 +1650,114 @@ function replaceImg(i){replaceIdx=i;document.getElementById('fileReplace').click
 function fmtCard(el){let v=el.value.replace(/\D/g,'').substring(0,16);el.value=v.match(/.{1,4}/g)?.join(' ')||v;}
 function fmtExp(el){let v=el.value.replace(/\D/g,'');if(v.length>=3)v=v.substring(0,2)+'/'+v.substring(2,4);el.value=v;}
 
+// ═══════════════ CÓDIGO SIN COBRO ═══════════════
+/** 'chk7q4m' / 'CHK 7Q4M' → 'CHK-7Q4M' */
+function normalizeWaiver(v){
+  const raw=String(v||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+  const body=raw.startsWith('CHK')?raw.slice(3):raw;
+  return 'CHK-'+body;
+}
+const WAIVER_FORMAT=/^CHK-[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{4}$/; // mismo alfabeto que la app (sin 0/O ni 1/I)
+const WAIVER_ERRORS={
+  format:'El código tiene el formato CHK- y 4 letras o números (ej. CHK-7Q4M).',
+  not_found:'Ese código no existe. Revisa que esté bien escrito.',
+  used:'Este código ya se usó. Cada código sirve para una sola cita.',
+  other_client:'Este código está registrado para otra clienta. Usa el mismo correo o celular que diste al estudio.',
+  network:'No pudimos revisar el código. Revisa tu conexión e intenta de nuevo.'
+};
+
+async function applyWaiver(){
+  const input=document.getElementById('fWaiver');
+  const err=document.getElementById('errWaiver');
+  const code=normalizeWaiver(input.value);
+  input.value=code==='CHK-'?'':code;
+  const fail=msg=>{err.textContent=msg;err.classList.add('show');input.classList.add('error-field');};
+  err.classList.remove('show');input.classList.remove('error-field');
+  if(!WAIVER_FORMAT.test(code))return fail(WAIVER_ERRORS.format);
+  const btn=document.getElementById('waiverBtn');
+  btn.disabled=true;btn.textContent='Revisando…';
+  try{
+    const r=await StudioAPI.validateWaiver(code,booking.email,booking.tel);
+    if(!r.valid)return fail(WAIVER_ERRORS[r.reason]||WAIVER_ERRORS.not_found);
+    booking.waiverCode=code;
+    refreshPaymentUI();
+  }catch(e){fail(WAIVER_ERRORS.network);}
+  finally{btn.disabled=false;btn.textContent='Aplicar';}
+}
+
+function removeWaiver(){
+  booking.waiverCode=null;
+  document.getElementById('fWaiver').value='';
+  refreshPaymentUI();
+}
+
+/** Ajusta el paso 4 según haya o no código: monto, campos de tarjeta y texto del botón */
+function refreshPaymentUI(){
+  const dep=depositText();
+  const hasCode=!!booking.waiverCode;
+  document.getElementById('payAmount').innerHTML=hasCode
+    ?`<span class="old">${fmtMoney(SETTINGS.depositAmount)}</span>$0 <span style="font-size:20px">MXN</span>`
+    :`${fmtMoney(SETTINGS.depositAmount)} <span style="font-size:20px">MXN</span>`;
+  document.getElementById('cardFields').style.display=hasCode?'none':'';
+  document.getElementById('waiverInputRow').style.display=hasCode?'none':'';
+  document.getElementById('waiverHint').style.display=hasCode?'none':'';
+  document.getElementById('waiverOk').classList.toggle('show',hasCode);
+  document.getElementById('waiverOkText').textContent=hasCode?`✓ Código ${booking.waiverCode} aplicado: no pagas anticipo.`:'';
+  document.getElementById('payBtn').textContent=hasCode?'Confirmar cita sin anticipo':'Pagar anticipo '+dep;
+  document.getElementById('payFootnote').textContent=hasCode
+    ?'El código se usa al confirmar y ya no podrá volver a usarse.'
+    :'Tu cita se confirma únicamente con pago exitoso';
+  if(hasCode)document.getElementById('errWaiver').classList.remove('show');
+}
+
 // ═══════════════ PAGO ═══════════════
-function processPayment(){
-  const num=document.getElementById('cardNum').value.replace(/\s/g,'');
-  const name=document.getElementById('cardName').value.trim();
-  const exp=document.getElementById('cardExp').value.trim();
-  const cvv=document.getElementById('cardCvv').value.trim();
+async function processPayment(){
   const gErr=document.getElementById('payGlobalErr');
-  let ok=true;
-  setFieldErr('cardNum','errCardNum',num.length<16);         if(num.length<16)               ok=false;
-  setFieldErr('cardName','errCardName',!name);               if(!name)                       ok=false;
-  setFieldErr('cardExp','errCardExp',!/^\d{2}\/\d{2}$/.test(exp));if(!/^\d{2}\/\d{2}$/.test(exp))ok=false;
-  setFieldErr('cardCvv','errCardCvv',cvv.length<3);          if(cvv.length<3)                ok=false;
-  if(!ok){gErr.textContent='Por favor corrige los campos de pago marcados.';gErr.classList.add('show');return;}
+  const hasCode=!!booking.waiverCode;
+  if(!hasCode){
+    const num=document.getElementById('cardNum').value.replace(/\s/g,'');
+    const name=document.getElementById('cardName').value.trim();
+    const exp=document.getElementById('cardExp').value.trim();
+    const cvv=document.getElementById('cardCvv').value.trim();
+    let ok=true;
+    setFieldErr('cardNum','errCardNum',num.length<16);         if(num.length<16)               ok=false;
+    setFieldErr('cardName','errCardName',!name);               if(!name)                       ok=false;
+    setFieldErr('cardExp','errCardExp',!/^\d{2}\/\d{2}$/.test(exp));if(!/^\d{2}\/\d{2}$/.test(exp))ok=false;
+    setFieldErr('cardCvv','errCardCvv',cvv.length<3);          if(cvv.length<3)                ok=false;
+    if(!ok){gErr.textContent='Por favor corrige los campos de pago marcados.';gErr.classList.add('show');return;}
+  }
   if(!booking.nombre||!selDate||!selSlot){gErr.textContent='Datos de cita incompletos. Regresa al paso 1.';gErr.classList.add('show');return;}
   gErr.classList.remove('show');
   const btn=document.getElementById('payBtn');
-  btn.textContent='Procesando pago...';btn.disabled=true;
-  setTimeout(()=>{btn.textContent='Pagar anticipo $100 MXN';btn.disabled=false;paymentDone=true;confirmBooking();},2200);
+  btn.textContent=hasCode?'Confirmando cita...':'Procesando pago...';btn.disabled=true;
+  try{
+    // Simulación del cobro: aquí entrará la pasarela de pago (los datos de tarjeta nunca se envían al servidor del estudio)
+    if(!hasCode)await new Promise(r=>setTimeout(r,2200));
+    const result=await StudioAPI.createBooking({
+      artistId:booking.manicurista.id,
+      date:isoDate(booking.date),
+      blockId:booking.slot.key,
+      serviceId:booking.servicio,
+      client:{firstName:booking.nombre,lastName:booking.apellido,email:booking.email,phone:booking.tel},
+      notes:booking.notas||'',
+      waiverCode:booking.waiverCode||null
+    });
+    booking.folio=result.folio;
+    paymentDone=true;
+    confirmBooking();
+  }catch(e){
+    const m=String(e&&e.message||'');
+    if(m.startsWith('WAIVER_')){booking.waiverCode=null;refreshPaymentUI();gErr.textContent=WAIVER_ERRORS[m.slice(7)]||WAIVER_ERRORS.not_found;}
+    else if(m==='SLOT_TAKEN'||m==='HTTP_409')gErr.textContent='Alguien acaba de reservar ese horario. Regresa al paso 3 y elige otro.';
+    else gErr.textContent='No se pudo confirmar la cita. Intenta de nuevo.';
+    gErr.classList.add('show');
+  }finally{
+    btn.disabled=false;refreshPaymentUI();
+  }
 }
+
+/** Texto del anticipo para la confirmación y el PDF */
+function depositStatus(){return booking.waiverCode?`Cubierto con código ${booking.waiverCode}`:`${depositText()} ✓ Pagado`;}
 
 // ═══════════════ CONFIRMACIÓN ═══════════════
 function confirmBooking(){
@@ -1563,8 +1766,7 @@ function confirmBooking(){
     if(!booking.manicurista.busySlots[k])booking.manicurista.busySlots[k]=[];
     booking.manicurista.busySlots[k].push(booking.slot.key);
   }
-  const folio='CCS-'+Math.random().toString(36).substr(2,6).toUpperCase();
-  booking.folio=folio;
+  const folio=booking.folio;
   document.getElementById('confirmCard').innerHTML=
     `<div class="confirm-row"><span class="confirm-key">Folio</span><span class="confirm-val">${folio}</span></div>
      <div class="confirm-row"><span class="confirm-key">Clienta</span><span class="confirm-val">${booking.nombre} ${booking.apellido}</span></div>
@@ -1574,7 +1776,7 @@ function confirmBooking(){
      <div class="confirm-row"><span class="confirm-key">Horario</span><span class="confirm-val">${booking.slot.label}</span></div>
      <div class="confirm-row"><span class="confirm-key">Correo</span><span class="confirm-val">${booking.email}</span></div>
      <div class="confirm-row"><span class="confirm-key">Teléfono</span><span class="confirm-val">${booking.tel}</span></div>
-     <div class="confirm-row"><span class="confirm-key">Anticipo</span><span class="confirm-val" style="color:var(--success)">$100 MXN ✓ Pagado</span></div>`;
+     <div class="confirm-row"><span class="confirm-key">Anticipo</span><span class="confirm-val" style="color:var(--success)">${depositStatus()}</span></div>`;
   goStep(5);
 }
 
@@ -1669,7 +1871,7 @@ async function downloadPDF(){
       ['Horario',booking.slot.label],
       ['Correo',booking.email],
       ['Teléfono',booking.tel],
-      ['Anticipo','$100 MXN - PAGADO'],
+      ['Anticipo',booking.waiverCode?'Cubierto con código '+booking.waiverCode:depositText()+' - PAGADO'],
       ['Notas',booking.notas||'Sin notas adicionales'],
       ['Imágenes',uploadedFiles.length?uploadedFiles.length+' imagen(es) de referencia en las páginas siguientes':'Sin imágenes de referencia']
     ];
@@ -1736,6 +1938,8 @@ function showActionMsg(msg){const el=document.getElementById('successActionMsg')
 // ═══════════════ RESET ═══════════════
 function resetAll(){
   selDate=null;selSlot=null;selMani=null;uploadedFiles=[];booking={};paymentDone=false;replaceIdx=-1;
+  const fw=document.getElementById('fWaiver');if(fw)fw.value='';
+  document.getElementById('errWaiver').classList.remove('show');
   clearTimeout(autoAdvanceTimer);
   ['fNombre','fApellido','fEmail','fTel','fNotas','cardNum','cardName','cardExp','cardCvv']
     .forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
@@ -1979,9 +2183,59 @@ initAutoActive('srvTrack','.card');
 initAutoActive('polTrack','.pc-card');
 
 // ═══════════════ INIT ═══════════════
-renderCal();
-initManiCarousel(); // el paso 1 ahora es la elección de manicurista
-loadSavedData();
+/**
+ * applyStudioData — Convierte los datos del estudio (mismo formato que la app) en lo que usa la página.
+ */
+function applyStudioData(data){
+  SETTINGS=data.settings;
+  SLOTS=sortedBlocks(SETTINGS.blocks).map(b=>({key:b.id,start:b.start,end:b.end,label:`${fmt12(b.start)} – ${fmt12(b.end)}`}));
+  MANICURISTS=(data.artists||[]).map(a=>({id:String(a.id),name:a.name,image:a.photoUrl||'',specialties:a.specialties||[],busySlots:{}}));
+  // Servicios del selector (+ "Otro" al final)
+  SERVICIOS_LABELS={otro:'Otro'};
+  const sel=document.getElementById('fServicio');
+  const otro=sel.querySelector('option[value="otro"]');
+  sel.querySelectorAll('option[data-dynamic]').forEach(o=>o.remove());
+  SETTINGS.services.forEach(sv=>{
+    SERVICIOS_LABELS[sv.id]=sv.name;
+    const o=document.createElement('option');
+    o.value=sv.id;o.dataset.dynamic='1';
+    o.textContent=`${sv.name}${sv.description?' — '+sv.description:''} · ${fmtMoney(sv.price)}`;
+    sel.insertBefore(o,otro);
+  });
+  // Anticipo en toda la página
+  document.querySelectorAll('.js-deposit').forEach(el=>el.textContent=depositText());
+  // Horario del pie de página
+  document.getElementById('footerHours').innerHTML=describeHours();
+}
+
+/** "Lunes – Sábado<br>10:00 AM – 8:00 PM<br>Domingos cerrado" a partir de los Ajustes */
+function describeHours(){
+  const NAMES=['Domingo','Lunes','Martes','Miércoles','Jueves','Viernes','Sábado'];
+  const order=[1,2,3,4,5,6,0];
+  const open=order.filter(d=>SETTINGS.workDays.includes(d));
+  const closed=order.filter(d=>!SETTINGS.workDays.includes(d));
+  const firstIdx=order.indexOf(open[0]),lastIdx=order.indexOf(open[open.length-1]);
+  const contiguous=open.length>0&&lastIdx-firstIdx+1===open.length;
+  const days=!open.length?'Cerrado':contiguous&&open.length>1?`${NAMES[open[0]]} – ${NAMES[open[open.length-1]]}`:open.map(d=>NAMES[d]).join(', ');
+  const bl=sortedBlocks(SETTINGS.blocks);
+  const hours=bl.length?`${fmt12(bl[0].start)} – ${fmt12(bl[bl.length-1].end)}`:'';
+  const closedTxt=closed.length?`<br><span style="font-size:11px;opacity:.7">${closed.map(d=>NAMES[d].toLowerCase()+'s').join(', ').replace(/^./,c=>c.toUpperCase())} cerrado</span>`:'';
+  return `${days}<br>${hours}${closedTxt}`;
+}
+
+(async function initStudio(){
+  try{
+    applyStudioData(await StudioAPI.getStudio());
+  }catch(e){
+    console.error(e);
+    const p1=document.getElementById('panel1');
+    p1.insertAdjacentHTML('afterbegin','<div class="global-err show">No pudimos cargar la agenda del estudio. Recarga la página o escríbenos por WhatsApp.</div>');
+    return;
+  }
+  renderCal();
+  initManiCarousel(); // el paso 1 es la elección de manicurista
+  loadSavedData();
+})();
 </script>
 </body>
 </html>
