@@ -67,6 +67,7 @@ window.CCS_DEMO_DATA = {
   // Códigos sin cobro de PRUEBA (en la nube se validan en el servidor, nunca en la página).
   // Un solo uso; solo para la clienta registrada (mismo correo o mismo celular).
   demoWaivers: [
+    { code: 'CHK-AAAA', clientName: '', email: '', phone: '' },
     { code: 'CHK-7Q4M', clientName: 'Mariana López', email: 'mariana.lopez@gmail.com', phone: '55 8765 4321' },
     { code: 'CHK-H3RT', clientName: 'Lucía Herrera', email: '',                        phone: '55 3344 5566' }
   ]
