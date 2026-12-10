@@ -83,7 +83,8 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 .day-cell{position:relative;display:flex;align-items:center;justify-content:center;height:clamp(42px,11vw,52px);font-family:'Nunito',sans-serif;font-weight:600;font-size:clamp(14px,3.6vw,16px);color:var(--text);cursor:default;-webkit-tap-highlight-color:transparent;user-select:none}
 .day-cell .day-num{width:clamp(34px,9.5vw,40px);height:clamp(34px,9.5vw,40px);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background .15s,color .15s,transform .15s}
 .day-cell.empty{pointer-events:none}
-.day-cell.past,.day-cell.sunday{color:#d4d4d4}
+.day-cell.past,.day-cell.sunday,.day-cell.full{color:#d4d4d4}
+.day-cell.full .day-num{text-decoration:line-through}
 .day-cell.available{cursor:pointer}
 /* Punto de disponibilidad bajo el número (como los ejemplos) */
 .day-cell.available::after{content:"";position:absolute;bottom:clamp(2px,.8vw,4px);left:50%;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.55;transform:translateX(-50%);transition:opacity .15s}
@@ -96,26 +97,26 @@ body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-
 @media(hover:none){.day-cell.available:hover .day-num{background:transparent}.day-cell.selected:hover .day-num{background:var(--accent)}}
 
 /* ─── SLOTS ─────────────────────────────── */
-.slots-section{background:var(--white);border:2px solid var(--accent-navy);border-radius:16px;padding:20px;margin-bottom:20px}
-.slots-title{font-family:'Fredoka One',cursive;font-size:16px;color:var(--accent-navy);margin-bottom:14px}
+.slots-section{background:var(--white);border:2px solid var(--accent);border-radius:16px;padding:20px;margin-bottom:20px}
+.slots-title{font-family:'Fredoka One',cursive;font-size:16px;color:var(--accent-dark);margin-bottom:14px}
 .slots-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:12px}
 .slot-card{border-radius:14px;padding:16px 10px;text-align:center;border:2px solid transparent;cursor:pointer;transition:all .15s}
-.slot-card.avail{background:rgba(26,26,140,.06);border-color:var(--accent-navy)}
-.slot-card.avail:hover{background:rgba(26,26,140,.14);border-color:var(--accent-navy);transform:translateY(-2px)}
+.slot-card.avail{background:rgba(200,17,26,.05);border-color:rgba(200,17,26,.45)}
+.slot-card.avail:hover{background:rgba(200,17,26,.12);border-color:var(--accent);transform:translateY(-2px)}
 .slot-card.busy{background:var(--gray);border-color:#ddd;cursor:not-allowed;opacity:.6}
-.slot-card.sel{background:var(--accent-navy);border-color:var(--accent-navy);transform:translateY(-2px)}
+.slot-card.sel{background:var(--accent);border-color:var(--accent-dark);transform:translateY(-2px);box-shadow:0 8px 18px -6px rgba(200,17,26,.6)}
 .slot-dot{width:10px;height:10px;border-radius:50%;margin:0 auto 6px;display:block}
 .slot-card.avail .slot-dot{background:var(--success)}
 .slot-card.busy .slot-dot{background:#E63946}
-.slot-card.sel .slot-dot{background:var(--white)}
+.slot-card.sel .slot-dot{background:var(--gold)}
 .slot-time{font-family:'Fredoka One',cursive;font-size:13px;display:block;margin-bottom:4px}
-.slot-card.avail .slot-time{color:var(--accent-navy)}
+.slot-card.avail .slot-time{color:var(--accent-dark)}
 .slot-card.busy .slot-time{color:#aaa}
-.slot-card.sel .slot-time{color:var(--white)}
+.slot-card.sel .slot-time{color:var(--gold)}
 .slot-status{font-size:11px;font-weight:700}
 .slot-card.avail .slot-status{color:var(--success)}
 .slot-card.busy .slot-status{color:#E63946}
-.slot-card.sel .slot-status{color:rgba(255,255,255,.85)}
+.slot-card.sel .slot-status{color:var(--white)}
 
 /* ─── LEGEND ─────────────────────────────── */
 .legend{display:flex;gap:18px;margin:0 auto 20px;flex-wrap:wrap;justify-content:center;max-width:520px}
@@ -450,10 +451,12 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
    rotateY(0) crea su propia capa 3D: Safari así respeta backface-visibility. */
 .mani-flip-front{background:var(--accent-dark);color:var(--text);justify-content:flex-end;-webkit-transform:rotateY(0deg);transform:rotateY(0deg)}
 .mani-flip-photo{position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;background-color:var(--accent-dark);background-image:linear-gradient(160deg,var(--accent),var(--accent-dark));background-size:cover;background-position:center 20%;background-repeat:no-repeat}
-.mani-flip-front::after{content:"";position:absolute;top:0;right:0;bottom:0;left:0;border-radius:inherit;background:linear-gradient(to top,rgba(139,0,0,.85) 0%,rgba(139,0,0,.25) 38%,transparent 60%);pointer-events:none}
-.mani-flip-front-info{position:relative;z-index:1;padding:14px 10px 16px;color:var(--white)}
-.mani-flip-front-info .mani-flip-title{font-size:1.15em;color:var(--white)}
-.mani-flip-hint{font-size:11px;font-weight:700;color:var(--gold);margin-top:4px;letter-spacing:.5px}
+/* Sin sombreado sobre la foto: el nombre se lee gracias a la sombra del texto */
+/* Leyenda bajo la card: visible sobre el fondo amarillo */
+.mani-flip-hint{-webkit-appearance:none;appearance:none;margin-top:12px;max-width:var(--mani-w);background:var(--accent);color:var(--gold);border:2px solid var(--accent-dark);border-radius:999px;padding:7px 14px;font-family:'Nunito',sans-serif;font-size:12.5px;font-weight:800;letter-spacing:.3px;line-height:1.25;text-align:center;cursor:pointer;box-shadow:0 3px 8px rgba(139,0,0,.25);touch-action:manipulation;-webkit-tap-highlight-color:transparent;animation:hintPulse 2.4s ease-in-out infinite}
+.mani-flip-hint:hover{background:var(--accent-dark)}
+@keyframes hintPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
+@media(prefers-reduced-motion:reduce){.mani-flip-hint{animation:none}}
 
 /* Reverso: especialidades + botón seleccionar */
 .mani-flip-back{background:var(--accent);color:var(--white);-webkit-transform:rotateY(180deg);transform:rotateY(180deg);padding:16px 12px;gap:10px;align-items:center}
@@ -647,19 +650,38 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
 
   <!-- STEP BAR — 5 pasos -->
   <div class="step-bar" id="stepBar">
-    <div class="step-item active" id="stepItem1" onclick="goStepSafe(1)"><span class="step-num">1</span><span class="step-name">Fecha</span></div>
-    <div class="step-item"       id="stepItem2" onclick="goStepSafe(2)"><span class="step-num">2</span><span class="step-name">Artista</span></div>
+    <div class="step-item active" id="stepItem1" onclick="goStepSafe(1)"><span class="step-num">1</span><span class="step-name">Artista</span></div>
+    <div class="step-item"       id="stepItem2" onclick="goStepSafe(2)"><span class="step-num">2</span><span class="step-name">Fecha</span></div>
     <div class="step-item"       id="stepItem3" onclick="goStepSafe(3)"><span class="step-num">3</span><span class="step-name">Datos</span></div>
     <div class="step-item"       id="stepItem4" onclick="goStepSafe(4)"><span class="step-num">4</span><span class="step-name">Pago</span></div>
     <div class="step-item"       id="stepItem5"><span class="step-num">5</span><span class="step-name">Listo</span></div>
   </div>
 
-  <!-- ─── PASO 1: CALENDARIO ─── -->
+  <!-- ─── PASO 1: SELECCIÓN DE MANICURISTA ─── -->
   <div class="panel active" id="panel1">
     <div style="margin-bottom:20px">
       <p class="sec-label">Paso 1 de 4</p>
+      <p class="sec-title">Elige tu Manicurista</p>
+    </div>
+    <div class="mani-carousel-wrap">
+      <button class="mani-nav" type="button" onclick="maniCarouselNav(-1)" aria-label="Manicurista anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+      <div class="mani-track-outer" id="maniTrackOuter">
+        <div class="mani-track" id="maniTrack"></div>
+      </div>
+      <button class="mani-nav" type="button" onclick="maniCarouselNav(1)" aria-label="Manicurista siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+    </div>
+    <div id="maniSelIndicator" style="text-align:center;min-height:24px;margin:12px 0 4px;font-family:'Fredoka One',cursive;font-size:14px;color:var(--success)"></div>
+    <div class="global-err" id="maniGlobalErr">Por favor selecciona una manicurista para continuar.</div>
+    <button class="cta-btn" onclick="toStepDate()" style="margin-top:8px">Ver su disponibilidad →</button>
+  </div>
+
+  <!-- ─── PASO 2: CALENDARIO DE LA MANICURISTA ─── -->
+  <div class="panel" id="panel2">
+    <div style="margin-bottom:20px">
+      <p class="sec-label">Paso 2 de 4</p>
       <p class="sec-title">Elige tu Fecha</p>
     </div>
+    <div class="cita-summary" id="citaSummary2M"></div>
     <div class="cal-wrap">
       <div class="cal-header">
         <div class="cal-title">
@@ -684,29 +706,10 @@ video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
     <div class="legend">
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent);opacity:.55"></div>Disponible</div>
       <div class="legend-item"><div class="legend-dot" style="background:var(--accent);width:12px;height:12px"></div>Seleccionado</div>
-      <div class="legend-item"><div class="legend-dot" style="background:#d4d4d4"></div>No disponible</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#d4d4d4"></div>Sin horarios libres</div>
     </div>
-    <button class="cta-btn" onclick="toStep2()" id="btnToStep2" style="display:none;margin-top:8px">Elegir Manicurista →</button>
-  </div>
-
-  <!-- ─── PASO 2: SELECCIÓN DE MANICURISTA ─── -->
-  <div class="panel" id="panel2">
-    <div style="margin-bottom:20px">
-      <p class="sec-label">Paso 2 de 4</p>
-      <p class="sec-title">Elige tu Manicurista</p>
-    </div>
-    <div class="cita-summary" id="citaSummary2M"></div>
-    <div class="mani-carousel-wrap">
-      <button class="mani-nav" type="button" onclick="maniCarouselNav(-1)" aria-label="Manicurista anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
-      <div class="mani-track-outer" id="maniTrackOuter">
-        <div class="mani-track" id="maniTrack"></div>
-      </div>
-      <button class="mani-nav" type="button" onclick="maniCarouselNav(1)" aria-label="Manicurista siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
-    </div>
-    <div id="maniSelIndicator" style="text-align:center;min-height:24px;margin:12px 0 4px;font-family:'Fredoka One',cursive;font-size:14px;color:var(--success)"></div>
-    <div class="global-err" id="maniGlobalErr">Por favor selecciona una manicurista para continuar.</div>
-    <button class="cta-btn secondary" onclick="goStep(1)" style="margin-top:8px">← Volver</button>
-    <button class="cta-btn" onclick="toStep3M()">Continuar →</button>
+    <button class="cta-btn" onclick="goStep(1)" style="margin:8px 0 10px">← Cambiar manicurista</button>
+    <button class="cta-btn" onclick="toStep3M()" id="btnToStep2" style="display:none">Elegir Horario →</button>
   </div>
 
   <!-- ─── PASO 3: HORARIO + DATOS ─── -->
@@ -962,10 +965,23 @@ let booking={},paymentDone=false;
       d.setDate(d.getDate()+Math.floor(Math.random()*5)+1);
       const k=key(d);
       if(!mani.busySlots[k])mani.busySlots[k]=[];
-      mani.busySlots[k].push(SLOTS[Math.floor(Math.random()*SLOTS.length)].key);
+      const s=SLOTS[Math.floor(Math.random()*SLOTS.length)].key;
+      if(!mani.busySlots[k].includes(s))mani.busySlots[k].push(s);
+    }
+    // Demo: algunos días con agenda llena, para que cada artista tenga su propio calendario
+    for(let i=0;i<3;i++){
+      const f=new Date(today);f.setDate(f.getDate()+2+Math.floor(Math.random()*20));
+      mani.busySlots[key(f)]=SLOTS.map(x=>x.key);
     }
   });
 })();
+
+/** hasFreeSlot — ¿La manicurista tiene al menos un bloque libre ese día? */
+function hasFreeSlot(dt,mani){
+  if(!mani)return true;
+  const busy=mani.busySlots[key(dt)]||[];
+  return SLOTS.some(s=>!busy.includes(s.key));
+}
 
 function key(d){return`${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`}
 
@@ -983,6 +999,11 @@ function renderCal(){
     e.innerHTML=`<span class="day-num">${d}</span>`;
     const isPast=dt<today,isFut=dt>maxDate,isSun=dow2===0;
     if(isPast||isFut||isSun){e.className='day-cell '+(isSun?'sunday':'past');}
+    else if(!hasFreeSlot(dt,selMani)){
+      // Agenda llena de la manicurista elegida: no se puede elegir ese día
+      e.className='day-cell full';
+      e.setAttribute('aria-label',`${DNAMES[dow2]} ${d} de ${MONTHS[viewMonth]}: sin horarios libres`);
+    }
     else{
       const isSel=selDate&&selDate.getTime()===dt.getTime();
       e.className='day-cell available'+(isSel?' selected':'');
@@ -1008,12 +1029,12 @@ function goToday(){
 let autoAdvanceTimer=null;
 
 function selectDate(dt){
-  selDate=dt;selSlot=null;selMani=null;
+  selDate=dt;selSlot=null;
   renderCal();
-  document.getElementById('btnToStep2').style.display='block'; // respaldo si regresa al paso 1
-  // Avance automático: la clienta ve el día marcado y pasa al paso de manicurista
+  document.getElementById('btnToStep2').style.display='block'; // respaldo si regresa al paso 2
+  // Avance automático: la clienta ve el día marcado y pasa a elegir horario
   clearTimeout(autoAdvanceTimer);
-  autoAdvanceTimer=setTimeout(toStep2,350);
+  autoAdvanceTimer=setTimeout(toStep3M,350);
 }
 
 /**
@@ -1028,7 +1049,7 @@ function renderSlots(dt,mani){
     const isBusy=busy.includes(s.key);const isSel=selSlot&&selSlot.key===s.key;
     const c=document.createElement('div');
     c.className='slot-card '+(isBusy?'busy':isSel?'sel':'avail');
-    c.innerHTML=`<span class="slot-dot"></span><span class="slot-time">${s.label}</span><span class="slot-status">${isBusy?'Ocupado':'Disponible'}</span>`;
+    c.innerHTML=`<span class="slot-dot"></span><span class="slot-time">${s.label}</span><span class="slot-status">${isBusy?'Ocupado':isSel?'✓ Seleccionado':'Disponible'}</span>`;
     if(!isBusy)c.onclick=()=>{selSlot=s;renderSlots(dt,mani);document.getElementById('slotSelectedMsg').style.display='block';};
     grid.appendChild(c);
   });
@@ -1071,28 +1092,31 @@ function goStep(n,scrollTargetId='agenda'){
  */
 function goStepSafe(n){
   if(n===1){goStep(1);return;}
-  if(n===2&&selDate){goStep(2);return;}
+  if(n===2&&selMani){goStep(2);return;}
   if(n===3&&selDate&&selMani){goStep(3);return;}
   if(n===4&&booking.nombre){goStep(4);return;}
 }
 
-/** Paso 1 → 2: valida fecha y lanza carrusel (con scroll directo a la barra de pasos) */
-function toStep2(){
-  if(!selDate)return;
-  clearTimeout(autoAdvanceTimer);
-  booking.date=selDate;
-  selMani=null;selSlot=null;
-  document.getElementById('citaSummary2M').innerHTML=buildSummaryHTML();
-  document.getElementById('maniSelIndicator').textContent='';
-  goStep(2,'stepBar');
-  initManiCarousel();
-}
-
-/** Paso 2 → 3: valida manicurista y carga horarios */
-function toStep3M(){
+/** Paso 1 → 2: valida manicurista y muestra SU calendario de disponibilidad */
+function toStepDate(){
   const gErr=document.getElementById('maniGlobalErr');
   if(!selMani){gErr.classList.add('show');return;}
   gErr.classList.remove('show');
+  booking.manicurista=selMani;
+  // Si el día elegido antes ya no tiene lugar con esta artista, se limpia
+  if(selDate&&!hasFreeSlot(selDate,selMani))selDate=null;
+  document.getElementById('btnToStep2').style.display=selDate?'block':'none';
+  document.getElementById('citaSummary2M').innerHTML=buildSummaryHTML();
+  renderCal();
+  goStep(2,'stepBar');
+}
+
+/** Paso 2 → 3: valida fecha y carga los horarios de la manicurista */
+function toStep3M(){
+  if(!selMani){goStep(1);return;}
+  if(!selDate)return;
+  clearTimeout(autoAdvanceTimer);
+  booking.date=selDate;
   booking.manicurista=selMani;
   document.getElementById('citaSummary3D').innerHTML=buildSummaryHTML();
   document.getElementById('slotsDateLabel').innerHTML=
@@ -1141,8 +1165,9 @@ function toStep4(){
 
 /** buildSummaryHTML — Construye el HTML del resumen según datos disponibles */
 function buildSummaryHTML(){
-  let h=`<div class="cita-row"><span class="cita-key">Fecha</span><span class="cita-val">${DNAMES[booking.date.getDay()]} ${booking.date.getDate()} de ${MONTHS[booking.date.getMonth()]} ${booking.date.getFullYear()}</span></div>`;
+  let h='';
   if(selMani) h+=`<div class="cita-row"><span class="cita-key">Artista</span><span class="cita-val">${selMani.name}</span></div>`;
+  if(selDate) h+=`<div class="cita-row"><span class="cita-key">Fecha</span><span class="cita-val">${DNAMES[selDate.getDay()]} ${selDate.getDate()} de ${MONTHS[selDate.getMonth()]} ${selDate.getFullYear()}</span></div>`;
   if(selSlot) h+=`<div class="cita-row"><span class="cita-key">Horario</span><span class="cita-val">${selSlot.label}</span></div>`;
   return h;
 }
@@ -1253,10 +1278,6 @@ function buildManiCard(mani){
     <div class="mani-flip-inner">
       <div class="mani-flip-front">
         <div class="mani-flip-photo" style="background-image:url('${mani.image}')"></div>
-        <div class="mani-flip-front-info">
-          <p class="mani-flip-title">${mani.name}</p>
-          <p class="mani-flip-hint">${CAN_HOVER?'Pasa el cursor ✦':'Toca para ver ✦'}</p>
-        </div>
       </div>
       <div class="mani-flip-back">
         <p class="mani-flip-title">${mani.name}</p>
@@ -1289,6 +1310,14 @@ function buildManiCard(mani){
   };
 
   item.appendChild(card);
+
+  // Leyenda debajo de la card (el nombre ya viene en la imagen). Tocarla también gira la card.
+  const hint=document.createElement('button');
+  hint.type='button';
+  hint.className='mani-flip-hint';
+  hint.textContent=CAN_HOVER?'✦ Pasa el cursor para ver más':'✦ Toca para ver más';
+  hint.addEventListener('click',()=>{if(!maniWasDrag())card.click();});
+  item.appendChild(hint);
   return item;
 }
 
@@ -1297,8 +1326,11 @@ function buildManiCard(mani){
  * @param {number} maniId
  */
 function selectMani(maniId){
+  const prev=selMani;
   selMani=MANICURISTS.find(m=>m.id===maniId)||null;
   selSlot=null;
+  // Otra artista = otra agenda: la fecha elegida antes se vuelve a escoger
+  if(prev&&selMani&&prev.id!==selMani.id){selDate=null;document.getElementById('btnToStep2').style.display='none';}
   highlightManiCards(maniId);
   document.getElementById('maniSelIndicator').textContent=selMani?`✓ ${selMani.name} seleccionada`:'';
   document.getElementById('maniGlobalErr').classList.remove('show');
@@ -1721,7 +1753,7 @@ function resetAll(){
   document.getElementById('fGuardar').checked=false;
   document.getElementById('savedDataNote').classList.remove('show');
   loadSavedData(); // si guardó sus datos, la siguiente reserva ya viene llena
-  goStep(1);renderCal();
+  goStep(1);renderCal();initManiCarousel();
 }
 
 // ═══════════════ CHUCKY RUNNER ═══════════════
@@ -1948,6 +1980,7 @@ initAutoActive('polTrack','.pc-card');
 
 // ═══════════════ INIT ═══════════════
 renderCal();
+initManiCarousel(); // el paso 1 ahora es la elección de manicurista
 loadSavedData();
 </script>
 </body>
