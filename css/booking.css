@@ -99,12 +99,13 @@
 .mani-carousel-wrap.is-compact .mani-spec-tag{font-size:9px;padding:2px 6px}
 .mani-carousel-wrap.is-compact .mani-select-btn{padding:10px 12px;font-size:11px}
 
-/* Estado seleccionado: sin contorno; el reverso cambia de rojo a azul y las letras a blanco */
-.mani-flip-card.selected .mani-flip-back{background:var(--accent-navy)}
-.mani-flip-card.selected .mani-flip-back .mani-flip-title{color:var(--white)}
-.mani-flip-card.selected .mani-flip-sub{color:#C9CCFF;opacity:1}
-.mani-flip-card.selected .mani-spec-tag{background:rgba(255,255,255,.12);border-color:var(--white)}
-.mani-flip-card.selected .mani-select-btn{background:var(--white);color:var(--accent-navy)}
+/* Estado seleccionado: la card se "invierte": fondo blanco con contorno rojo de 3 px
+   (inset: va por dentro, así la card no cambia de tamaño), letras rojas y botón rojo con letra dorada */
+.mani-flip-card.selected .mani-flip-back{background:var(--white);box-shadow:inset 0 0 0 3px var(--accent)}
+.mani-flip-card.selected .mani-flip-back .mani-flip-title{color:var(--accent)}
+.mani-flip-card.selected .mani-flip-sub{color:#8A7F5C;opacity:1}
+.mani-flip-card.selected .mani-spec-tag{background:transparent;color:var(--accent-dark);border-color:var(--accent)}
+.mani-flip-card.selected .mani-select-btn{background:var(--accent);color:var(--gold)}
 @media(prefers-reduced-motion:reduce){.mani-flip-back{transition:none}}
 
 /* Cada item del track */
