@@ -87,7 +87,6 @@ function buildManiCard(mani) {
     dataset: { maniId: mani.id },
     attrs: { tabindex: 0, role: 'button', 'aria-label': `Manicurista ${mani.name}` }
   }, [
-    el('div', { className: 'mani-selected-badge' }, withKnife('Seleccionada')),
     el('div', { className: 'mani-flip-inner' }, [
       el('div', { className: 'mani-flip-front' }, [photo]),
       el('div', { className: 'mani-flip-back' }, [

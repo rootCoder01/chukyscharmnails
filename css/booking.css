@@ -85,7 +85,7 @@
 @media(prefers-reduced-motion:reduce){.mani-flip-hint{animation:none}}
 
 /* Reverso: especialidades + botón seleccionar */
-.mani-flip-back{background:var(--accent);color:var(--white);-webkit-transform:rotateY(180deg);transform:rotateY(180deg);padding:16px 12px;gap:10px;align-items:center}
+.mani-flip-back{background:var(--accent);color:var(--white);transition:background .3s ease;-webkit-transform:rotateY(180deg);transform:rotateY(180deg);padding:16px 12px;gap:10px;align-items:center}
 .mani-flip-back .mani-flip-title{font-size:1.2em;color:var(--gold)}
 .mani-flip-sub{font-size:11px;font-weight:700;opacity:.8;letter-spacing:1px;text-transform:uppercase}
 .mani-spec-list{display:flex;flex-wrap:wrap;gap:5px;justify-content:center}
@@ -99,13 +99,13 @@
 .mani-carousel-wrap.is-compact .mani-spec-tag{font-size:9px;padding:2px 6px}
 .mani-carousel-wrap.is-compact .mani-select-btn{padding:10px 12px;font-size:11px}
 
-/* Estado seleccionado (anillo en la card, fuera del giro) */
-.mani-flip-card.selected{box-shadow:0 0 0 3px var(--success)}
-.mani-flip-card.selected .mani-select-btn{background:var(--success);color:var(--white)}
-
-/* Badge "✓ Seleccionada" (fuera del giro, siempre visible) */
-.mani-selected-badge{position:absolute;top:-10px;left:-8px;background:var(--success);color:var(--white);font-family:'Fredoka One',cursive;font-size:10px;padding:3px 9px;border-radius:20px;opacity:0;transform:scale(.7);transition:all .2s;z-index:5;pointer-events:none;white-space:nowrap}
-.mani-flip-card.selected .mani-selected-badge{opacity:1;transform:scale(1)}
+/* Estado seleccionado: sin contorno; el reverso cambia de rojo a azul y las letras a blanco */
+.mani-flip-card.selected .mani-flip-back{background:var(--accent-navy)}
+.mani-flip-card.selected .mani-flip-back .mani-flip-title{color:var(--white)}
+.mani-flip-card.selected .mani-flip-sub{color:#C9CCFF;opacity:1}
+.mani-flip-card.selected .mani-spec-tag{background:rgba(255,255,255,.12);border-color:var(--white)}
+.mani-flip-card.selected .mani-select-btn{background:var(--white);color:var(--accent-navy)}
+@media(prefers-reduced-motion:reduce){.mani-flip-back{transition:none}}
 
 /* Cada item del track */
 .mani-item{display:flex;flex-direction:column;align-items:center;flex:0 0 auto}
@@ -276,7 +276,6 @@
 
 /* Ícono de selección (cuchillo de Chucky) en lugar de la palomita */
 .knife-ico{height:1.25em;width:auto;vertical-align:-.28em;margin-right:1px;display:inline-block}
-.mani-selected-badge .knife-ico{height:1.4em}
 /* Paso 5: Chucky dando "like" en lugar del círculo con palomita */
 /* Imagen del paso 5 (figura alta): se limita por altura */
 .success-like{display:block;width:auto;height:220px;max-width:70%;object-fit:contain;margin:0 auto 12px;animation:likePop .5s cubic-bezier(.34,1.56,.64,1)}
@@ -284,4 +283,4 @@
 @media(prefers-reduced-motion:reduce){.success-like{animation:none}}
 /* Cita confirmada: la barra de pasos ya no lleva a pasos anteriores */
 .step-bar.locked .step-item{cursor:default;pointer-events:none}
-.mani-select-btn,.mani-selected-badge,.slot-status{white-space:nowrap}
+.mani-select-btn,.slot-status{white-space:nowrap}
