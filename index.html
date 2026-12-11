@@ -238,8 +238,9 @@
       <div class="legend-item"><div class="legend-dot dot-selected"></div>Seleccionado</div>
       <div class="legend-item"><div class="legend-dot dot-full"></div>Sin horarios libres</div>
     </div>
-    <button class="cta-btn btn-change-mani" type="button" data-action="go-step" data-arg="1">← Cambiar manicurista</button>
+    <!-- Avanzar arriba, regresar abajo (en todos los pasos) -->
     <button class="cta-btn" type="button" data-action="to-slots" id="btnToStep2" hidden>Elegir Horario →</button>
+    <button class="cta-btn btn-change-mani" type="button" data-action="go-step" data-arg="1">← Cambiar manicurista</button>
   </div>
 
   <!-- ─── PASO 3: HORARIO + DATOS ─── -->
@@ -326,8 +327,8 @@
       </div>
     </div>
     <div class="global-err" id="formGlobalErr"></div>
-    <button class="cta-btn secondary" type="button" data-action="go-step" data-arg="2">← Volver</button>
     <button class="cta-btn" type="button" data-action="to-payment">Continuar al Pago →</button>
+    <button class="cta-btn secondary" type="button" data-action="go-step" data-arg="2">← Volver</button>
   </div>
 
   <!-- ─── PASO 4: PAGO ─── -->
@@ -386,9 +387,9 @@
       </div>
     </div>
     <div class="global-err" id="payGlobalErr"></div>
-    <button class="cta-btn secondary" type="button" data-action="go-step" data-arg="3">← Volver</button>
     <button class="cta-btn" type="button" id="payBtn" data-action="pay">Pagar anticipo $100 MXN</button>
     <p id="payFootnote" class="pay-footnote">Tu cita se confirma únicamente con pago exitoso</p>
+    <button class="cta-btn secondary" type="button" data-action="go-step" data-arg="3">← Volver</button>
   </div>
 
   <!-- ─── PASO 5: ÉXITO ─── -->

@@ -257,7 +257,9 @@
 
 /* ─── AJUSTES QUE ANTES ERAN style="..." ─── */
 .mani-sel-indicator{text-align:center;min-height:24px;margin:12px 0 4px;font-family:'Fredoka One',cursive;font-size:14px;color:var(--success)}
-.btn-change-mani{margin:8px 0 10px}
+.btn-change-mani{margin:10px 0 0}
+/* Botones de regresar: ahora van DEBAJO del de avanzar → el espacio va arriba */
+.cta-btn.secondary[data-action="go-step"]{margin:10px 0 0}
 .legend-dot.dot-available{background:var(--accent);opacity:.55}
 .legend-dot.dot-selected{background:var(--accent);width:12px;height:12px}
 .legend-dot.dot-full{background:#d4d4d4}
