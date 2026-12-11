@@ -31,8 +31,7 @@
       <img src="assets/img/Chucky.png" alt="Chucky" class="sticky-chucky" data-hide-on-error/>
       <span class="sticky-brand-name">Chucky's<span class="sticky-tm">™</span> <span class="sticky-studio-word">Charm Studio</span></span>
     </div>
-    <!-- Solo el emoji: aria-label y title dicen qué hace para lectores de pantalla y al pasar el cursor -->
-    <a class="sticky-cta" href="#agenda" aria-label="Agendar cita" title="Agendar cita"><span aria-hidden="true">📅</span></a>
+    <a class="sticky-cta" href="#agenda">Agendar <span aria-hidden="true">📅</span></a>
   </div>
 </header>
 
@@ -70,16 +69,15 @@
       <img src="assets/img/Chucky_Home.png" alt="Chucky mascota" class="lp-hero-img" data-hide-on-error/>
     </div>
   </div>
+  <!-- Aviso para deslizar (abajo de la portada): celular con un punto que baja.
+       Se desvanece al empezar a bajar; al tocarlo lleva a la siguiente sección. -->
+  <a class="scroll-hint" id="scrollHint" href="#lpAgenda" aria-label="Desliza para ver más">
+    <span class="scroll-phone" aria-hidden="true"><span class="scroll-dot"></span></span>
+    <span class="scroll-text">Desliza para ver más</span>
+  </a>
 </section>
 
 <!-- ═══════════════ FASE 2: AGENDA ═══════════════ -->
-<!-- Aviso para deslizar: fijo abajo en la primera pantalla; se desvanece al empezar a bajar.
-     Al tocarlo lleva a la siguiente sección. -->
-<a class="scroll-hint" id="scrollHint" href="#lpAgenda" aria-label="Desliza para ver más">
-  <span class="scroll-phone" aria-hidden="true"><span class="scroll-dot"></span></span>
-  <span class="scroll-text">Desliza para ver más</span>
-</a>
-
 <section class="lp-phase lp-agenda" id="lpAgenda">
   <div class="lp-agenda-inner">
     <div class="vpc-wrapper reveal-up">

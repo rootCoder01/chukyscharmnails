@@ -4,29 +4,30 @@
 import { $ } from '../utils/dom.js';
 
 /**
- * Encabezado fijo: aparece cuando ya no se ve la portada y se esconde al llegar a la
- * sección de reservas (ahí ya hay un encabezado propio, la barra sobraba).
- * Si la clienta sube de nuevo a la portada o a las secciones intermedias, vuelve a salir.
+ * Encabezado fijo: SOLO aparece en las secciones de Servicios y Políticas.
+ * En la portada, en "¿Lista para lucir increíble?" y en la reserva se esconde.
+ * Regla: se muestra si una de esas dos secciones ocupa la parte de arriba de la pantalla.
  */
 export function initStickyHeader() {
   const header = $('stickyHeader');
-  const hero = $('lpHeroA');
-  const booking = $('agenda'); // ancla donde empieza la reserva
-  if (!header || !hero) return;
-  let heroVisible = true;
+  const sections = ['lpServices', 'lpPolicies'].map(id => $(id)).filter(Boolean);
+  if (!header || sections.length === 0) return;
   let ticking = false;
 
   const update = () => {
     ticking = false;
-    // "En reservas" = el inicio de la reserva ya pasó la mitad de la pantalla
-    const inBooking = !!booking && booking.getBoundingClientRect().top < window.innerHeight * 0.5;
-    const show = !heroVisible && !inBooking;
+    const line = window.innerHeight * 0.35; // línea imaginaria a un tercio de la pantalla
+    const show = sections.some(sec => {
+      const r = sec.getBoundingClientRect();
+      return r.top <= line && r.bottom > line;
+    });
     header.classList.toggle('visible', show);
     // Escondida = no se puede enfocar con el teclado (inert)
     header.inert = !show;
   };
 
-  new IntersectionObserver(([entry]) => { heroVisible = entry.isIntersecting; update(); }, { threshold: 0.08 }).observe(hero);
+  update();
+  window.addEventListener('resize', update);
   // requestAnimationFrame: como mucho un cálculo por cuadro, aunque el scroll dispare muchos eventos
   window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
 }
