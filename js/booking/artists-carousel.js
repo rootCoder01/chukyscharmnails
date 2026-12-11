@@ -142,8 +142,8 @@ export function selectMani(maniId) {
     $('btnToStep2').hidden = true;
   }
   highlightManiCards(maniId);
-  // El nombre viene del servidor: va como texto (withKnife usa createTextNode, nunca innerHTML)
-  $('maniSelIndicator').replaceChildren(...(state.selMani ? withKnife(`${state.selMani.name} seleccionada`) : []));
+  // Aviso solo para lectores de pantalla. El nombre viene del servidor: va con textContent (nunca innerHTML)
+  $('maniSelIndicator').textContent = state.selMani ? `${state.selMani.name} seleccionada` : '';
   $('maniGlobalErr').classList.remove('show');
 }
 

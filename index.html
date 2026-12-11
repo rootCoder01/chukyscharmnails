@@ -191,7 +191,8 @@
       </div>
       <button class="mani-nav" type="button" data-action="mani-nav" data-arg="1" aria-label="Manicurista siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
     </div>
-    <div id="maniSelIndicator" class="mani-sel-indicator" aria-live="polite"></div>
+    <!-- Invisible: solo lo leen los lectores de pantalla (la card ya muestra que está seleccionada) -->
+    <div id="maniSelIndicator" class="sr-only" aria-live="polite"></div>
     <div class="global-err" id="maniGlobalErr">Por favor selecciona una manicurista para continuar.</div>
     <button class="cta-btn mt-8" type="button" data-action="to-date">Ver su disponibilidad →</button>
   </div>
@@ -245,7 +246,8 @@
     <div class="slots-section">
       <p class="slots-title" id="slotsDateLabel">Elige un Horario</p>
       <div class="slots-grid" id="slotsGrid"></div>
-      <div id="slotSelectedMsg" class="slot-selected-msg" hidden><span data-knife></span> Horario seleccionado</div>
+      <!-- Invisible: solo lo leen los lectores de pantalla (el recuadro rojo ya muestra la selección) -->
+      <div id="slotSelectedMsg" class="sr-only" aria-live="polite"></div>
     </div>
     <div class="form-section">
       <div class="form-grid">

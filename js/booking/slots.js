@@ -21,7 +21,7 @@ export function openSlots() {
     ' con ',
     el('strong', { text: state.selMani.name })
   );
-  $('slotSelectedMsg').hidden = true;
+  $('slotSelectedMsg').textContent = '';
   renderSlots();
   goStep(3);
 }
@@ -45,7 +45,7 @@ export function renderSlots() {
       const pick = () => {
         state.selSlot = s;
         renderSlots();
-        $('slotSelectedMsg').hidden = false;
+        $('slotSelectedMsg').textContent = 'Horario seleccionado';
       };
       card.addEventListener('click', pick);
       card.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });

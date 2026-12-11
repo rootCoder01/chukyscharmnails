@@ -256,14 +256,12 @@
 .receipt-actions .cta-btn{font-size:14px;padding:11px}
 
 /* ─── AJUSTES QUE ANTES ERAN style="..." ─── */
-.mani-sel-indicator{text-align:center;min-height:24px;margin:12px 0 4px;font-family:'Fredoka One',cursive;font-size:14px;color:var(--success)}
 .btn-change-mani{margin:10px 0 0}
 /* Botones de regresar: ahora van DEBAJO del de avanzar → el espacio va arriba */
 .cta-btn.secondary[data-action="go-step"]{margin:10px 0 0}
 .legend-dot.dot-available{background:var(--accent);opacity:.55}
 .legend-dot.dot-selected{background:var(--accent);width:12px;height:12px}
 .legend-dot.dot-full{background:#d4d4d4}
-.slot-selected-msg{font-family:'Fredoka One',cursive;font-size:13px;color:var(--success);text-align:center;padding:4px 0}
 .upload-icon{margin:0 auto 6px;display:block;color:var(--accent-navy)}
 .pay-currency{font-size:20px}
 #cardName{text-transform:uppercase}
@@ -280,9 +278,10 @@
 .knife-ico{height:1.25em;width:auto;vertical-align:-.28em;margin-right:1px;display:inline-block}
 .mani-selected-badge .knife-ico{height:1.4em}
 /* Paso 5: Chucky dando "like" en lugar del círculo con palomita */
-.success-like{display:block;width:160px;height:auto;margin:0 auto 12px;animation:likePop .5s cubic-bezier(.34,1.56,.64,1)}
+/* Imagen del paso 5 (figura alta): se limita por altura */
+.success-like{display:block;width:auto;height:220px;max-width:70%;object-fit:contain;margin:0 auto 12px;animation:likePop .5s cubic-bezier(.34,1.56,.64,1)}
 @keyframes likePop{from{opacity:0;transform:scale(.6) rotate(-8deg)}to{opacity:1;transform:scale(1) rotate(0)}}
 @media(prefers-reduced-motion:reduce){.success-like{animation:none}}
 /* Cita confirmada: la barra de pasos ya no lleva a pasos anteriores */
 .step-bar.locked .step-item{cursor:default;pointer-events:none}
-.mani-select-btn,.mani-selected-badge,.slot-status,.slot-selected-msg{white-space:nowrap}
+.mani-select-btn,.mani-selected-badge,.slot-status{white-space:nowrap}

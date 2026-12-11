@@ -109,8 +109,8 @@ function resetAll() {
   resetClientForm();
   clearCardFields();
   $('btnToStep2').hidden = true;
-  $('slotSelectedMsg').hidden = true;
-  $('maniSelIndicator').replaceChildren();
+  $('slotSelectedMsg').textContent = '';
+  $('maniSelIndicator').textContent = '';
   $('maniGlobalErr').classList.remove('show');
   document.querySelectorAll('.field-error').forEach(n => n.classList.remove('show'));
   document.querySelectorAll('.error-field').forEach(n => n.classList.remove('error-field'));
