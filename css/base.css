@@ -1,0 +1,72 @@
+/* ═══════════════════════════════════════════════════════════════
+   base.css — Fundamentos
+   Tipografías, variables de color, reset, campos, botones y mensajes de error. Va primero: los demás usan sus variables.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── TIPOGRAFÍAS (descargadas en assets/fonts: no dependen de Google) ─── */
+@font-face{font-family:'Lilita One';src:url('../assets/fonts/lilita-one-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Fredoka One';src:url('../assets/fonts/fredoka-one-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('../assets/fonts/nunito-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('../assets/fonts/nunito-latin-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('../assets/fonts/nunito-latin-700-normal.woff2') format('woff2');font-weight:700 800;font-style:normal;font-display:swap}
+@font-face{font-family:'Nunito';src:url('../assets/fonts/nunito-latin-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+
+/* ─── RESET ─────────────────────────────── */
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#FCDD61;
+  --accent:#C8111A;
+  --accent-dark:#8B0000;
+  --accent-navy:#1a1a8c;
+  --gold:#FFD700;
+  --gold-light:#FFF8DC;
+  --white:#FFFFFF;
+  --gray:#f5f5f5;
+  --text:#1a1a1a;
+  --muted:#666;
+  --success:#27ae60;
+}
+body{font-family:'Nunito',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+
+/* ─── MAIN ─────────────────────────────── */
+.main{max-width:960px;margin:0 auto;padding:32px 24px}
+.sec-label{font-family:'Lilita One',cursive;font-size:11px;color:var(--accent);letter-spacing:3px;text-transform:uppercase;margin-bottom:6px}
+.sec-title{font-family:'Fredoka One',cursive;font-size:24px;color:var(--text);margin-bottom:4px}
+
+/* ─── FORM ─────────────────────────────── */
+.form-section{background:var(--white);border:2.5px solid var(--accent);border-radius:20px;padding:24px;margin-bottom:20px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:0}
+.form-full{grid-column:1/-1}
+.field-label{font-family:'Fredoka One',cursive;font-size:13px;color:var(--accent-dark);display:block;margin-bottom:5px;letter-spacing:.5px}
+.field-input{width:100%;padding:10px 14px;border:2px solid var(--bg);border-radius:12px;font-family:'Nunito',sans-serif;font-size:14px;background:var(--white);color:var(--text);outline:none;transition:border .2s}
+.field-input:focus{border-color:var(--accent)}
+.field-input.error-field{border-color:#E63946}
+.field-textarea{resize:vertical;min-height:80px}
+.field-error{color:var(--accent);font-size:12px;margin-top:4px;font-family:'Fredoka One',cursive;display:none}
+.field-error.show{display:block}
+.phone-row{display:flex;gap:8px}
+.phone-prefix{padding:10px;border:2px solid var(--bg);border-radius:12px;font-family:'Nunito',sans-serif;font-size:13px;background:var(--white);color:var(--text);outline:none;cursor:pointer;flex:0 0 90px}
+.phone-prefix:focus{border-color:var(--accent)}
+.phone-number{flex:1;padding:10px;border:2px solid var(--bg);border-radius:12px}
+
+/* ─── BUTTONS ─────────────────────────────── */
+.cta-btn{width:100%;padding:14px;font-family:'Fredoka One',cursive;font-size:17px;background:var(--accent);color:var(--gold);border:2.5px solid var(--accent-dark);border-radius:20px;cursor:pointer;letter-spacing:1px;transition:all .15s;display:block;text-align:center;margin-bottom:0}
+.cta-btn:hover{background:var(--accent-dark);transform:translateY(-1px)}
+.cta-btn:active{transform:scale(.98)}
+.cta-btn:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.cta-btn.secondary{background:var(--white);color:var(--accent);border-color:var(--accent);font-size:15px;padding:11px;margin-bottom:10px}
+.cta-btn.secondary:hover{background:var(--gold)}
+.cta-btn.outline-navy{background:var(--white);color:var(--accent-navy);border-color:var(--accent-navy);font-size:15px;padding:11px;margin-bottom:10px}
+.cta-btn.outline-navy:hover{background:#e8e8f8}
+
+/* ─── GLOBAL ERROR ─────────────────────────────── */
+.global-err{background:#fff0f0;border:1.5px solid var(--accent);border-radius:12px;padding:10px 16px;color:var(--accent);font-family:'Fredoka One',cursive;font-size:14px;margin-bottom:12px;display:none}
+.global-err.show{display:block}
+
+/* ─── DIVIDER ─────────────────────────────── */
+.section-divider{border:none;border-top:2px dashed rgba(200,17,26,.2);margin:28px 0}
+
+/* ─── UTILIDADES (reemplazan los style="..." que había en el HTML) ─── */
+[hidden]{display:none!important}
+.panel-head{margin-bottom:20px}
+.mt-8{margin-top:8px}

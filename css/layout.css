@@ -1,0 +1,52 @@
+/* ═══════════════════════════════════════════════════════════════
+   layout.css — Estructura común
+   Encabezado del sistema de reservas, marquesina, barra "Batteries included", pie de página y Chucky corriendo.
+   ═══════════════════════════════════════════════════════════════ */
+
+/* ─── HEADER ─────────────────────────────── */
+.site-header{background:var(--bg);border-bottom:3px solid var(--accent)}
+.header-inner{max-width:960px;margin:0 auto;padding:20px 24px 16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.brand-good{font-family:'Lilita One',cursive;font-size:42px;color:var(--accent);line-height:1;letter-spacing:1px;transform:rotate(-2deg);display:block}
+.brand-tm{font-size:10px;color:#555;margin-left:2px;vertical-align:super;font-weight:700}
+.brand-studio{font-family:'Fredoka One',cursive;font-size:18px;color:var(--accent-navy);letter-spacing:2px}
+.location-link{font-family:'Nunito',sans-serif;font-size:13px;color:var(--accent-navy);text-decoration:none;display:flex;align-items:center;gap:4px;border-bottom:1px solid var(--accent-navy);padding-bottom:1px}
+.location-link:hover{color:var(--accent);border-color:var(--accent)}
+
+/* ─── MARQUEE ─────────────────────────────── */
+.marquee-bar{background:var(--accent);overflow:hidden;padding:6px 0;border-bottom:2px solid var(--accent-dark)}
+.marquee-track{display:flex;gap:60px;width:max-content;animation:slide 20s linear infinite;font-family:'Fredoka One',cursive;font-size:13px;color:var(--gold);letter-spacing:1px}
+@keyframes slide{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ─── BATTERIES BAR ─────────────────────────────── */
+.batteries-bar{background:var(--bg);text-align:center;padding:7px;font-family:'Lilita One',cursive;font-size:17px;color:var(--accent);border-top:2px solid var(--accent);letter-spacing:3px}
+
+/* ─── FOOTER ─────────────────────────────── */
+.site-footer{background:var(--text);color:var(--gold);font-family:'Fredoka One',cursive;border-top:3px solid var(--accent-dark);position:relative;overflow:hidden}
+.footer-main{max-width:960px;margin:0 auto;padding:28px 24px 16px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:24px}
+.footer-col-title{font-family:'Lilita One',cursive;font-size:14px;color:var(--white);margin-bottom:10px;letter-spacing:1px}
+.footer-link{color:var(--gold);text-decoration:none;font-size:13px;display:flex;align-items:center;gap:6px;margin-bottom:6px;opacity:.9}
+.footer-link:hover{color:var(--white);opacity:1}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.2);padding:10px 24px 56px;text-align:center;font-size:11px;color:var(--gold);opacity:.8;max-width:960px;margin:0 auto}
+
+/* ─── CHUCKY RUNNER ─────────────────────────────── */
+/* Chrome/Edge/Firefox/Android: se muestra el <video> WebM con canal alfa.
+   iOS/Safari: se usa el MP4 (color + máscara apilados); el JS lo combina en
+   un <canvas> transparente. El <video> queda como fuente invisible. */
+.chucky-runner-wrap{position:absolute;bottom:0;left:0;width:100%;height:180px;pointer-events:none;overflow:hidden}
+.chucky-runner{position:absolute;bottom:0;left:0;height:180px;width:auto;opacity:0;transition:opacity .5s;background:transparent}
+canvas.chucky-runner{display:block}
+.chucky-runner.running{animation:runAcross linear 6s infinite}
+/* Fuente oculta: se mantiene "visible" a nivel técnico para que WebKit no pause el video */
+video.chucky-runner.is-source{opacity:.01!important;animation:none!important}
+@keyframes runAcross{0%{left:-170px;transform:scaleX(1)}49%{left:calc(100% + 20px);transform:scaleX(1)}50%{left:calc(100% + 20px);transform:scaleX(-1)}99%{left:-170px;transform:scaleX(-1)}100%{left:-170px;transform:scaleX(1)}}
+
+/* ─── ENCABEZADO DEL SISTEMA DE RESERVAS ─── */
+.booking-brand{display:flex;align-items:center;gap:14px}
+.booking-brand img{width:44px;height:auto}
+.brand-good.brand-sub{font-size:28px;color:var(--accent-navy);text-shadow:none;transform:rotate(-1deg)}
+
+/* ─── TEXTOS DEL PIE DE PÁGINA ─── */
+.footer-about{font-size:13px;color:var(--gold);opacity:.85;line-height:1.6}
+.footer-hours{font-size:13px;color:var(--gold);opacity:.85;line-height:2}
+.footer-closed{font-size:11px;opacity:.7}
+.footer-address{font-size:10px;opacity:.7}
