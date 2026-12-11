@@ -124,7 +124,7 @@ function resetAll() {
 /**
  * Imágenes de Chucky en el flujo de reserva:
  *  - [data-knife] (textos fijos del HTML) → ícono del cuchillo.
- *  - Paso 5: si Chucky_Like.png aún no está en assets/img, se vuelve al círculo con ✓.
+ *  - Paso 5: si Completed.png aún no está en assets/img, se vuelve al círculo con ✓.
  */
 function initChuckyIcons() {
   document.querySelectorAll('[data-knife]').forEach(n => n.replaceWith(knifeIcon()));

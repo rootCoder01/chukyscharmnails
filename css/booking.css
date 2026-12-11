@@ -285,3 +285,4 @@
 @media(prefers-reduced-motion:reduce){.success-like{animation:none}}
 /* Cita confirmada: la barra de pasos ya no lleva a pasos anteriores */
 .step-bar.locked .step-item{cursor:default;pointer-events:none}
+.mani-select-btn,.mani-selected-badge,.slot-status,.slot-selected-msg{white-space:nowrap}

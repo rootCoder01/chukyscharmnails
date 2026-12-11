@@ -52,6 +52,6 @@ usarlos borra `ccs_demo_used_waivers` en el localStorage del navegador.
 ## Imágenes de Chucky en la reserva
 
 - `assets/img/Chuckys_Knife.png` → ícono cada vez que se elige algo (artista, horario).
-- `assets/img/Chucky_Like.png` → paso 5, cita confirmada.
+- `assets/img/Completed.png` → paso 5, cita confirmada.
 
 Si todavía no están, la página usa ✓ y el círculo verde para que nunca se vea una imagen rota.
