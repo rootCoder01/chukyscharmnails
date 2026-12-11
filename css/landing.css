@@ -167,3 +167,4 @@
 .scroll-text{font-family:'Fredoka One',cursive;font-size:13px;letter-spacing:.3px;color:var(--accent-dark)}
 .scroll-hint:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:10px}
 @media(prefers-reduced-motion:reduce){.scroll-dot{animation:none;top:12px}.scroll-hint{transition:none}}
+.lp-phase[hidden],.lp-scroll-dots[hidden]{display:none}

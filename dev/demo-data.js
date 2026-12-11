@@ -59,7 +59,24 @@ const DEMO_DATA = {
     { code: 'CHK-AAAA', binding: 'client', clientName: 'Alejandro Osorio', email: 'alejandroyahir.72@gmail.com', phone: '55 6226 4236' },
     { code: 'CHK-7Q4M', binding: 'client', clientName: 'Mariana López',    email: 'mariana.lopez@gmail.com',     phone: '55 8765 4321' },
     { code: 'CHK-H3RT-9KWP', binding: 'open', label: 'Sorteo de Instagram' }
-  ]
+  ],
+
+  // Cards de la portada que Pamela edita en la app (Estudio → Página web).
+  // El orden de cada lista es el orden en la web; visible:false = guardada pero oculta.
+  // En políticas, {anticipo} se cambia por el anticipo actual.
+  landing: {
+    services: [
+      { id: 'lc-s1', title: 'GEL (SEMI) PERMANENTE', text: 'Diseño/Color en Gel sobre uñita natural. Duración de 2 a 3 semanas.', visible: true },
+      { id: 'lc-s2', title: 'RUBBER BALANCE', text: 'Base protectora de alto impacto con acabado gel. Fortalece y protege la uña natural.', visible: true },
+      { id: 'lc-s3', title: 'EXTENSIÓN ACRÍLICA', text: 'Técnica en la cual se alarga la uñita natural. Duración de 3 a 4 semanas.', visible: true },
+      { id: 'lc-s4', title: 'RETIRO', text: 'Proceso de eliminación de cualquier material aplicado en las uñitas de forma segura.', visible: true }
+    ],
+    policies: [
+      { id: 'lc-p1', title: 'Cancelaciones', text: 'Cancela o reprograma hasta 24 horas antes sin penalización. Con menos de 24 hrs el anticipo no es reembolsable — ese tiempo estaba reservado solo para ti.', visible: true },
+      { id: 'lc-p2', title: 'Anticipos', text: 'El anticipo de {anticipo} confirma tu cita. Sin él el espacio sigue disponible para otras clientas. Se descuenta del total el día del servicio.', visible: true },
+      { id: 'lc-p3', title: 'Puntualidad', text: 'Tolerancia máxima de 15 minutos. Pasado ese tiempo la cita puede cancelarse sin reembolso. Si llegas tarde el diseño podría simplificarse para no afectar la siguiente cita.', visible: true }
+    ]
+  }
 };
 
 export default DEMO_DATA;

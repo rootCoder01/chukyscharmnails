@@ -111,18 +111,15 @@
 </section>
 
 <!-- ═══════════════ FASE 3: SERVICIOS ═══════════════ -->
-<section class="lp-phase lp-services" id="lpServices">
+<section class="lp-phase lp-services" id="lpServices" hidden>
   <div class="lp-section-header reveal-up">
     <p class="lp-eyebrow">Lo que ofrecemos</p>
     <h2 class="lp-section-title">Nuestros Servicios</h2>
   </div>
   <div class="lp-cards-track-wrap">
     <button class="lp-arrow lp-arrow-left" id="srvArrowL" type="button" data-action="scroll-services" data-arg="-1" aria-label="Anterior">&#8249;</button>
+    <!-- Las cards las pone js/landing/landing-cards.js con los datos del estudio (Pamela las edita en la app) -->
     <div class="lp-cards-track" id="srvTrack">
-      <div class="card"><div class="content"><p class="heading">GEL (SEMI) PERMANENTE</p><p class="para">Diseño/Color en Gel sobre uñita natural. Duración de 2 a 3 semanas.</p></div></div>
-      <div class="card"><div class="content"><p class="heading">RUBBER BALANCE</p><p class="para">Base protectora de alto impacto con acabado gel. Fortalece y protege la uña natural.</p></div></div>
-      <div class="card"><div class="content"><p class="heading">EXTENSIÓN ACRÍLICA</p><p class="para">Técnica en la cual se alarga la uñita natural. Duración de 3 a 4 semanas.</p></div></div>
-      <div class="card"><div class="content"><p class="heading">RETIRO</p><p class="para">Proceso de eliminación de cualquier material aplicado en las uñitas de forma segura.</p></div></div>
     </div>
     <button class="lp-arrow lp-arrow-right" id="srvArrowR" type="button" data-action="scroll-services" data-arg="1" aria-label="Siguiente">&#8250;</button>
   </div>
@@ -130,7 +127,7 @@
 </section>
 
 <!-- ═══════════════ FASE 4: POLÍTICAS ═══════════════ -->
-<section class="lp-phase lp-policies" id="lpPolicies">
+<section class="lp-phase lp-policies" id="lpPolicies" hidden>
   <div class="lp-section-header reveal-up">
     <p class="lp-eyebrow">Reglas del Estudio</p>
     <h2 class="lp-section-title">Políticas del Negocio</h2>
@@ -138,16 +135,10 @@
   <div class="pc-track-wrap">
     <button class="lp-arrow lp-arrow-left lp-arrow-light" type="button" data-action="scroll-policies" data-arg="-1" aria-label="Política anterior">&#8249;</button>
     <div class="pc-track" id="polTrack">
-      <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Cancelaciones</p><p class="pc-para">Cancela o reprograma hasta 24 horas antes sin penalización. Con menos de 24 hrs el anticipo no es reembolsable — ese tiempo estaba reservado solo para ti.</p></div></div>
-      <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Anticipos</p><p class="pc-para">El anticipo de <span class="js-deposit">$100 MXN</span> confirma tu cita. Sin él el espacio sigue disponible para otras clientas. Se descuenta del total el día del servicio.</p></div></div>
-      <div class="pc-card" role="article"><div class="pc-content"><p class="pc-heading">Puntualidad</p><p class="pc-para">Tolerancia máxima de 15 minutos. Pasado ese tiempo la cita puede cancelarse sin reembolso. Si llegas tarde el diseño podría simplificarse para no afectar la siguiente cita.</p></div></div>
     </div>
     <button class="lp-arrow lp-arrow-right lp-arrow-light" type="button" data-action="scroll-policies" data-arg="1" aria-label="Política siguiente">&#8250;</button>
   </div>
   <div class="lp-scroll-dots" id="polDots" role="tablist" aria-label="Indicadores de políticas">
-    <button class="lp-dot active" type="button" data-action="go-policy" data-arg="0" aria-label="Cancelaciones"></button>
-    <button class="lp-dot"        type="button" data-action="go-policy" data-arg="1" aria-label="Anticipos"></button>
-    <button class="lp-dot"        type="button" data-action="go-policy" data-arg="2" aria-label="Puntualidad"></button>
   </div>
 </section>
 

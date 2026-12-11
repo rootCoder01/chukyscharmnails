@@ -19,6 +19,7 @@ import { initCardInputs, processPayment, resendEmail, resendWhatsapp, clearCardF
 import { downloadPDF } from './booking/receipt-pdf.js';
 import { initStickyHeader, initReveal, initHideOnError, initScrollHint } from './landing/effects.js';
 import { initCarousels, scrollServices, scrollPolicies, goToPolicy } from './landing/carousels.js';
+import { renderLanding } from './landing/landing-cards.js';
 import { initChucky } from './landing/chucky-runner.js';
 import { $, el, clear, knifeIcon } from './utils/dom.js';
 import { fmt12, sortedBlocks } from './utils/format.js';
@@ -134,13 +135,19 @@ function initChuckyIcons() {
 }
 
 async function initBooking() {
+  let data;
   try {
-    applyStudioData(await StudioAPI.getStudio());
+    data = await StudioAPI.getStudio();
+    applyStudioData(data);
   } catch (e) {
     console.error(e);
     $('panel1').prepend(el('div', { className: 'global-err show', text: 'No pudimos cargar la agenda del estudio. Recarga la página o escríbenos por WhatsApp.' }));
     return;
   }
+  // Cards de Servicios y Políticas (las edita Pamela en la app). Los carruseles se
+  // preparan DESPUÉS de crear las cards, porque necesitan medirlas.
+  renderLanding(data.landing, depositText());
+  initCarousels();
   populateServices();
   renderStudioTexts();
   renderCal();
@@ -152,7 +159,6 @@ initStickyHeader();
 initScrollHint();
 initReveal();
 initHideOnError();
-initCarousels();
 initChucky();
 initActions();
 initChuckyIcons();
