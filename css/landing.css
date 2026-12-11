@@ -14,6 +14,8 @@
 .sticky-studio-word{color:var(--accent-navy);font-size:.84em}
 .sticky-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:36px;background:var(--accent);color:var(--gold);font-family:'Fredoka One',cursive;font-size:clamp(12px,3.5vw,13px);line-height:1.2;padding:6px clamp(12px,3.6vw,18px);border-radius:100px;border:2px solid var(--accent-dark);text-decoration:none;white-space:nowrap;transition:background .15s;-webkit-tap-highlight-color:transparent}
 .sticky-cta:hover{background:var(--accent-dark)}
+/* Botón de agendar: solo el emoji 📅, redondo */
+.sticky-cta{width:42px;height:42px;min-height:42px;padding:0;font-size:21px;line-height:1}
 @media(max-width:400px){.sticky-brand-name{white-space:normal}.sticky-studio-word{display:block;margin-top:1px}}
 .lp-phase{position:relative;width:100%;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:80px 24px 60px;overflow:hidden}
 .lp-hero{background:var(--bg);padding:clamp(60px,10vh,100px) 24px}
@@ -53,10 +55,6 @@
 @keyframes floatBody{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
 @media(max-width:580px){.lp-hero-layout{flex-direction:column;align-items:center}.lp-hero-text{text-align:center;min-width:0}.lp-hero-brand .brand-good{text-align:center}.social-card{margin-left:auto;margin-right:auto}.lp-hero-img{width:clamp(150px,52vw,240px)}}
 @media(max-width:360px){.social-card{gap:12px}.socialContainer{width:46px;height:46px}}
-.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;animation:bounceHint 2s ease-in-out infinite;pointer-events:none}
-.scroll-hint-text{font-family:'Fredoka One',cursive;font-size:10px;color:var(--accent);letter-spacing:3px;opacity:.55}
-.scroll-hint-arrow{width:18px;height:18px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);transform:rotate(45deg);opacity:.45}
-@keyframes bounceHint{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(7px)}}
 .lp-agenda{background:linear-gradient(150deg,var(--accent) 0%,var(--accent-dark) 100%)}
 .lp-agenda-inner{display:flex;flex-direction:column;align-items:center;max-width:600px;width:100%}
 .lp-agenda-title{font-family:'Lilita One',cursive;font-size:clamp(30px,7.5vw,58px);color:var(--gold);text-shadow:2px 2px 0 rgba(0,0,0,.22);line-height:1.05;margin-bottom:14px;text-align:center}
@@ -159,3 +157,15 @@
 .lp-cta-outline.cta-gap{margin-top:32px}
 .lp-policies .lp-eyebrow{color:rgba(255,215,0,.7)}
 .lp-policies .lp-section-title{color:var(--gold)}
+
+/* ── Aviso "Desliza para ver más" (portada) ──
+   Celular con un punto que baja = el gesto de deslizar. Fijo abajo para que se vea en la
+   primera pantalla aunque la portada sea más alta que el celular. */
+.scroll-hint{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));z-index:90;-webkit-transform:translateX(-50%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 14px 7px;border-radius:16px;background:rgba(252,221,97,.88);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);text-decoration:none;transition:opacity .35s ease,transform .35s ease;-webkit-tap-highlight-color:transparent}
+.scroll-hint.hide{opacity:0;pointer-events:none;-webkit-transform:translate(-50%,12px);transform:translate(-50%,12px)}
+.scroll-phone{position:relative;width:24px;height:38px;border:3px solid var(--accent-dark);border-radius:8px;box-sizing:border-box}
+.scroll-dot{position:absolute;left:50%;top:5px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--accent);animation:scrollDot 1.5s ease-in-out infinite}
+@keyframes scrollDot{0%{top:5px;opacity:1}80%{top:22px;opacity:0}100%{top:5px;opacity:0}}
+.scroll-text{font-family:'Fredoka One',cursive;font-size:12px;letter-spacing:.3px;color:var(--accent-dark)}
+.scroll-hint:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){.scroll-dot{animation:none;top:12px}.scroll-hint{transition:none}}

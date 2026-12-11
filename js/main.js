@@ -17,7 +17,7 @@ import { handleFiles, replaceFile, resetUploads } from './booking/uploads.js';
 import { applyWaiver, removeWaiver, resetWaiver } from './booking/waiver.js';
 import { initCardInputs, processPayment, resendEmail, resendWhatsapp, clearCardFields } from './booking/payment.js';
 import { downloadPDF } from './booking/receipt-pdf.js';
-import { initStickyHeader, initReveal, initHideOnError } from './landing/effects.js';
+import { initStickyHeader, initReveal, initHideOnError, initScrollHint } from './landing/effects.js';
 import { initCarousels, scrollServices, scrollPolicies, goToPolicy } from './landing/carousels.js';
 import { initChucky } from './landing/chucky-runner.js';
 import { $, el, clear, knifeIcon } from './utils/dom.js';
@@ -149,6 +149,7 @@ async function initBooking() {
 }
 
 initStickyHeader();
+initScrollHint();
 initReveal();
 initHideOnError();
 initCarousels();

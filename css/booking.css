@@ -239,7 +239,9 @@
 .booking-loading{text-align:center;font-family:'Fredoka One',cursive;color:var(--accent-dark);padding:30px 0}
 
 /* Offset para que el header fijo no tape el destino del scroll automático */
-#stepBar,#agenda{scroll-margin-top:64px}
+/* Sin margen: la barra fija ya no aparece en la reserva */
+#agenda{scroll-margin-top:0}
+#stepBar{scroll-margin-top:8px}
 /* ─── SUCCESS ─────────────────────────────── */
 .success-wrap{text-align:center;padding:20px 0}
 .success-circle{width:80px;height:80px;background:var(--success);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;border:3px solid #27ae60;font-size:36px;color:var(--white)}
