@@ -4,6 +4,7 @@
 import { state } from './state.js';
 import { $, clear, infoRow } from '../utils/dom.js';
 import { longDate } from '../utils/format.js';
+import { startSuccessVideo, stopSuccessVideo } from './success-video.js';
 
 /**
  * goStep — Muestra el panel n y actualiza la barra de pasos.
@@ -23,6 +24,8 @@ export function goStep(n, scrollTargetId = 'agenda') {
     else if (i < n) si.classList.add('done');
   }
   $('stepBar').classList.toggle('locked', n === 5);
+  // Chucky animado solo en el paso 5 (se descarga y se reproduce hasta ese momento)
+  if (n === 5) startSuccessVideo(); else stopSuccessVideo();
   const anchor = $(scrollTargetId) || $('agenda');
   if (anchor) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }

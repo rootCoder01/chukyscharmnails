@@ -36,7 +36,11 @@ export const state = {
 export function applyStudioData(data) {
   state.settings = data.settings;
   state.slots = sortedBlocks(data.settings.blocks).map(b => ({ key: b.id, start: b.start, end: b.end, label: `${fmt12(b.start)} – ${fmt12(b.end)}` }));
-  state.artists = (data.artists || []).map(a => ({ id: String(a.id), name: a.name, image: a.photoUrl || '', specialties: a.specialties || [], busySlots: {} }));
+  state.artists = (data.artists || []).map(a => ({
+    id: String(a.id), name: a.name, image: a.photoUrl || '', specialties: a.specialties || [], busySlots: {},
+    // Animación opcional del frente de la card: { webm, mp4 } (ver utils/alpha-video.js)
+    animation: a.animation && a.animation.webm && a.animation.mp4 ? { webm: a.animation.webm, mp4: a.animation.mp4 } : null
+  }));
   state.serviceLabels = { otro: 'Otro' };
   data.settings.services.forEach(sv => { state.serviceLabels[sv.id] = sv.name; });
 }

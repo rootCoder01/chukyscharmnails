@@ -52,6 +52,11 @@ usarlos borra `ccs_demo_used_waivers` en el localStorage del navegador.
 ## Imágenes de Chucky en la reserva
 
 - `assets/img/Chuckys_Knife.png` → ícono cada vez que se elige algo (artista, horario).
-- `assets/img/Completed.png` → paso 5, cita confirmada.
+- `assets/img/Completed.png` → paso 5, imagen fija (se ve mientras carga el video, si falla o con "reducir movimiento").
+- `assets/video/Completed.webm` y `Completed.mp4` → paso 5, Chucky animado en loop ida y vuelta
+  (WebM con transparencia para Chrome/Android; MP4 color + máscara para iPhone/Safari, igual que Chucky_Runner).
+- `assets/video/Pamela_Leon.webm` y `Pamela_Leon.mp4` → frente animado de la card de Pamela (mismo método);
+  `assets/img/Pamela_Leon_card.png` es su imagen fija con fondo transparente. Se configura en `animation` de cada
+  artista en `dev/demo-data.js` (en la nube vendrá del servidor). La lógica común está en `js/utils/alpha-video.js`.
 
 Si todavía no están, la página usa ✓ y el círculo verde para que nunca se vea una imagen rota.

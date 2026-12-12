@@ -32,7 +32,10 @@ const DEMO_DATA = {
 
   // Artistas activas (Equipo en la app). photoUrl: archivo de la foto en la carpeta de la web.
   artists: [
-    { id: 'u1', name: 'Pamela León',   photoUrl: 'assets/img/Pamela_Leon.jpeg',  specialties: ['Gel semipermanente', 'Nail art', 'Diseño 3D'] },
+    // animation (opcional): video del frente de la card con fondo transparente.
+    //   webm → Android/Chrome · mp4 (color arriba + máscara abajo) → iPhone/Safari. photoUrl es la imagen fija.
+    { id: 'u1', name: 'Pamela León',   photoUrl: 'assets/img/Pamela_Leon_card.png', specialties: ['Gel semipermanente', 'Nail art', 'Diseño 3D'],
+      animation: { webm: 'assets/video/Pamela_Leon.webm', mp4: 'assets/video/Pamela_Leon.mp4' } },
     { id: 'u2', name: 'Fátima García', photoUrl: 'assets/img/Fatima_Garcia.png', specialties: ['Acrílico', 'Rubber balance', 'French'] }
   ],
 

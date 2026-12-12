@@ -8,6 +8,7 @@
  */
 import { state } from './state.js';
 import { $, el, clear, safeImageUrl, withKnife } from '../utils/dom.js';
+import { createAlphaVideo } from '../utils/alpha-video.js';
 
 const MANI_CLONE_COUNT = 3;
 /** Distancia (px) que separa un "tap" de un "arrastre" */
@@ -78,8 +79,11 @@ function initManiResize() {
 function buildManiCard(mani) {
   const photo = el('div', { className: 'mani-flip-photo' });
   const img = safeImageUrl(mani.image);
-  // JSON.stringify pone la URL entre comillas y escapa caracteres raros dentro del url()
-  if (img) photo.style.backgroundImage = `url(${JSON.stringify(img)})`;
+  // JSON.stringify pone la URL entre comillas y escapa caracteres raros dentro del url().
+  // Debajo va el degradado rojo: se ve a través de las partes transparentes de la imagen.
+  if (img) photo.style.backgroundImage = `url(${JSON.stringify(img)}), linear-gradient(160deg, #C8111A, #8B0000)`;
+  const front = el('div', { className: 'mani-flip-front' }, [photo]);
+  const anim = buildCardAnimation(front, mani.animation);
 
   const selBtn = el('button', { className: 'mani-select-btn', text: 'Seleccionar', attrs: { type: 'button' } });
   const card = el('div', {
@@ -88,7 +92,7 @@ function buildManiCard(mani) {
     attrs: { tabindex: 0, role: 'button', 'aria-label': `Manicurista ${mani.name}` }
   }, [
     el('div', { className: 'mani-flip-inner' }, [
-      el('div', { className: 'mani-flip-front' }, [photo]),
+      front,
       el('div', { className: 'mani-flip-back' }, [
         el('p', { className: 'mani-flip-title', text: mani.name }),
         el('p', { className: 'mani-flip-sub', text: 'Especialidades' }),
@@ -127,7 +131,30 @@ function buildManiCard(mani) {
   });
   hint.addEventListener('click', () => { if (!maniWasDrag()) card.click(); });
 
-  return el('div', { className: 'mani-item', dataset: { maniId: mani.id } }, [card, hint]);
+  const item = el('div', { className: 'mani-item', dataset: { maniId: mani.id } }, [card, hint]);
+  // La animación solo corre mientras la card está a la vista (ahorra batería y datos)
+  if (anim) new IntersectionObserver(([e]) => (e.isIntersecting ? anim.start() : anim.stop()), { threshold: 0.5 }).observe(card);
+  return item;
+}
+
+/**
+ * Video animado del frente de la card (fondo transparente en Android y en iPhone).
+ * La imagen fija se queda abajo: se ve mientras carga, si falla o con "reducir movimiento".
+ */
+function buildCardAnimation(front, animation) {
+  const webm = animation && safeImageUrl(animation.webm);
+  const mp4 = animation && safeImageUrl(animation.mp4);
+  if (!webm || !mp4) return null;
+  const video = el('video', {
+    className: 'mani-anim',
+    attrs: { muted: '', playsinline: '', 'webkit-playsinline': '', loop: '', preload: 'none', disablepictureinpicture: '', disableremoteplayback: '', 'aria-hidden': 'true' }
+  }, [
+    el('source', { attrs: { src: webm, type: 'video/webm' } }),
+    el('source', { attrs: { src: mp4, type: 'video/mp4' } })
+  ]);
+  const canvas = el('canvas', { className: 'mani-anim', attrs: { 'aria-hidden': 'true' } });
+  front.append(video, canvas);
+  return createAlphaVideo({ box: front, video, canvas });
 }
 
 /** Registra la artista elegida y actualiza todas las cards */

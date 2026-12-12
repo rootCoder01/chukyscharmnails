@@ -388,8 +388,18 @@
   <!-- ─── PASO 5: ÉXITO ─── -->
   <div class="panel" id="panel5">
     <div class="success-wrap">
-      <!-- Imagen de "cita confirmada". Si falta, main.js pone el círculo con ✓ -->
-      <img class="success-like" id="successLike" src="assets/img/Completed.png" alt="Cita confirmada">
+      <!-- Chucky animado (loop). La imagen fija se ve mientras carga, si falla o con "reducir movimiento".
+           Si también falta la imagen, main.js pone el círculo con ✓ -->
+      <div class="success-media" id="successMedia">
+        <img class="success-like" id="successLike" src="assets/img/Completed.png" alt="Cita confirmada">
+        <video class="success-anim" id="successVideo" muted playsinline webkit-playsinline loop preload="none" disablepictureinpicture disableremoteplayback aria-hidden="true">
+          <!-- WebM con transparencia real (Chrome, Edge, Firefox, Android) -->
+          <source src="assets/video/Completed.webm" type="video/webm"/>
+          <!-- MP4 H.264 (color arriba + máscara abajo): iPhone/iPad/Safari vía <canvas> -->
+          <source src="assets/video/Completed.mp4" type="video/mp4"/>
+        </video>
+        <canvas class="success-anim" id="successCanvas" aria-hidden="true"></canvas>
+      </div>
       <p class="success-title">¡Cita Confirmada!</p>
       <p class="success-sub">Hemos enviado la confirmación a tu correo y por WhatsApp.<br>¡Te esperamos con muchas ganas!</p>
       <div class="confirm-card" id="confirmCard"></div>
