@@ -299,5 +299,7 @@
 .mani-anim{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;border-radius:inherit;opacity:0;transition:opacity .25s;pointer-events:none}
 .mani-flip-front.mode-video video.mani-anim,.mani-flip-front.mode-stack canvas.mani-anim{opacity:1}
 .mani-flip-front.mode-stack video.mani-anim{opacity:.01}
-/* Mientras corre el video, la imagen fija se quita (queda solo el degradado rojo) para que no se encimen */
-.mani-flip-front.mode-video .mani-flip-photo,.mani-flip-front.mode-stack .mani-flip-photo{background-image:linear-gradient(160deg,#C8111A,#8B0000)!important}
+/* Mientras corre el video, la imagen fija se quita (queda el fondo blanco) para que no se encimen */
+.mani-flip-front.mode-video .mani-flip-photo,.mani-flip-front.mode-stack .mani-flip-photo{background-image:none!important}
+/* Cards con foto o animación: fondo blanco detrás de las partes transparentes */
+.mani-flip-photo[style*="url("]{background-color:var(--white)}

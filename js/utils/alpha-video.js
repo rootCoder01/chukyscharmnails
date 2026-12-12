@@ -23,6 +23,13 @@ export function isAppleWebKit() {
     || (/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|Edg|OPR|Firefox|FxiOS|Android/.test(ua));
 }
 
+/** Reintenta una sola vez, con el primer toque, clic, tecla o scroll de la persona */
+function retryOnInteraction(fn) {
+  const events = ['pointerdown', 'touchstart', 'keydown', 'scroll'];
+  const once = () => { events.forEach(ev => window.removeEventListener(ev, once, true)); fn(); };
+  events.forEach(ev => window.addEventListener(ev, once, { capture: true, passive: true }));
+}
+
 export function createAlphaVideo({ box, video, canvas }) {
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   const buf = document.createElement('canvas');
@@ -88,7 +95,12 @@ export function createAlphaVideo({ box, video, canvas }) {
       if (running || reduceMotion.matches || mode === 'off') return;
       running = true;
       if (!loaded) { video.load(); loaded = true; }
-      video.play().then(() => { schedule(); applyMode(); }).catch(() => { running = false; applyMode(); });
+      video.play().then(() => { schedule(); applyMode(); }).catch(() => {
+        // Algunos celulares bloquean el autoplay (ej. iPhone en modo de ahorro de batería).
+        // Se queda la imagen fija y se reintenta en cuanto la persona toque o mueva la página.
+        running = false; applyMode();
+        retryOnInteraction(() => this.start());
+      });
     },
     stop() {
       if (!running) return;

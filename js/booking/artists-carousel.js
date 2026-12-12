@@ -80,8 +80,8 @@ function buildManiCard(mani) {
   const photo = el('div', { className: 'mani-flip-photo' });
   const img = safeImageUrl(mani.image);
   // JSON.stringify pone la URL entre comillas y escapa caracteres raros dentro del url().
-  // Debajo va el degradado rojo: se ve a través de las partes transparentes de la imagen.
-  if (img) photo.style.backgroundImage = `url(${JSON.stringify(img)}), linear-gradient(160deg, #C8111A, #8B0000)`;
+  // Con foto, el fondo de la card es blanco (se ve a través de las partes transparentes).
+  if (img) photo.style.backgroundImage = `url(${JSON.stringify(img)})`;
   const front = el('div', { className: 'mani-flip-front' }, [photo]);
   const anim = buildCardAnimation(front, mani.animation);
 
@@ -133,7 +133,10 @@ function buildManiCard(mani) {
 
   const item = el('div', { className: 'mani-item', dataset: { maniId: mani.id } }, [card, hint]);
   // La animación solo corre mientras la card está a la vista (ahorra batería y datos)
-  if (anim) new IntersectionObserver(([e]) => (e.isIntersecting ? anim.start() : anim.stop()), { threshold: 0.5 }).observe(card);
+  // Arranca en cuanto la clienta llega a "Elige tu Manicurista" (con un poco de anticipación,
+  // así el video ya está cargando cuando la card aparece) y se pausa al salir de la vista.
+  if (anim) new IntersectionObserver(([e]) => (e.isIntersecting ? anim.start() : anim.stop()),
+    { rootMargin: '150px 0px', threshold: 0.2 }).observe(card);
   return item;
 }
 
